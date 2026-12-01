@@ -18,7 +18,15 @@ public class LiveCommentController : MonoBehaviour
     [SerializeField] private string userName = "あなた";
 
     [Header("AI Character")]
-    [SerializeField] private string aiCharacterName = "麺田　食子";
+    [SerializeField] private string aiCharacterName = "博多香";
+
+    [SerializeField] private CustomizeCharacterData[] characters;
+
+    [Serializable]
+    private class CharacterSelectionData
+    {
+        public string selectedCharacter = "character_000";
+    }
 
     [Header("Test Settings")]
     [SerializeField] private bool enableTestAIReply = false;
@@ -35,31 +43,8 @@ public class LiveCommentController : MonoBehaviour
     [Header("Gift Prices (GiftGrid Order)")]
     [SerializeField] private int[] giftPrices =
     {
-        //ギフトの価格設定
-        //指ハート
-        10,
-        //通用＆印鑑 
-        30,
-        //バラ 
-        50,
-        // アップダウン
-        100, 
-        //札束
-        200, 
-        //マウス
-        500,
-        //花束
-        1000, 
-        //PC
-        2000, 
-        //冠
-        3000, 
-        //剣
-        5000, 
-        //指輪
-        8000, 
-        //ケーキ
-        10000
+        10, 30, 50, 100, 200, 500,
+        1000, 2000, 3000, 5000, 8000, 10000
     };
 
     [Header("Settings")]
@@ -90,6 +75,7 @@ public class LiveCommentController : MonoBehaviour
             "user.json"
         );
 
+        LoadSelectedCharacterName();
         LoadUserData();
         UpdateCoinUI();
 
@@ -100,6 +86,38 @@ public class LiveCommentController : MonoBehaviour
             commentInput.onSubmit.AddListener(OnSubmit);
 
         SetupGiftButtons();
+    }
+
+    private void LoadSelectedCharacterName()
+    {
+        try
+        {
+            string path = Path.Combine(Application.streamingAssetsPath, "customize.json");
+            CharacterSelectionData data = File.Exists(path)
+                ? JsonUtility.FromJson<CharacterSelectionData>(File.ReadAllText(path))
+                : new CharacterSelectionData();
+            string id = data != null ? data.selectedCharacter : "character_000";
+            if (characters == null || characters.Length == 0)
+            {
+                Debug.LogWarning("[会話キャラクター] Charactersが未登録です");
+                return;
+            }
+            CustomizeCharacterData selected = Array.Find(characters,
+                c => c != null && c.characterId == id && c.live2DModel != null);
+            if (selected == null)
+                selected = Array.Find(characters, c => c != null && c.live2DModel != null);
+            if (selected == null || string.IsNullOrWhiteSpace(selected.characterName))
+            {
+                Debug.LogWarning("[会話キャラクター] 名前またはモデルが未登録です");
+                return;
+            }
+            aiCharacterName = selected.characterName;
+            Debug.Log("[会話キャラクター] " + aiCharacterName);
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning("[会話キャラクター読込失敗] " + e.Message);
+        }
     }
 
     private void LoadUserData()
@@ -390,6 +408,7 @@ public class LiveCommentController : MonoBehaviour
         // テスト用：コメント／スパチャ送信後にキャラクターが自動返信する
         if (enableTestAIReply)
         {
+            LoadSelectedCharacterName();
             AddComment(
                 aiCharacterName,
                 hasGift ? "スパチャありがとうございます！" : "コメントありがとうございます！"

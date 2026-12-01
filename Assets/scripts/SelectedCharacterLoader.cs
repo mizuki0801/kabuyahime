@@ -1,5 +1,6 @@
 
 using UnityEngine;
+using UnityEngine.UI;
 using System.IO;
 
 public class SelectedCharacterLoader : MonoBehaviour
@@ -7,10 +8,17 @@ public class SelectedCharacterLoader : MonoBehaviour
     [Header("キャラクター一覧")]
     [SerializeField] private CustomizeCharacterData[] characters;
 
+    [Header("背景一覧")]
+    [SerializeField] private CustomizeBackgroundData[] backgrounds;
+
+    [Header("ホーム画面の背景")]
+    [SerializeField] private Image backgroundImage;
+
     [System.Serializable]
     private class CustomizeSaveData
     {
         public string selectedCharacter = "character_000";
+        public string selectedBackground = "background_001";
     }
 
     private string savePath => Path.Combine(
@@ -18,14 +26,15 @@ public class SelectedCharacterLoader : MonoBehaviour
         "customize.json"
     );
 
-    private void Start()
+    // オブジェクトが有効になるたびに読み込む
+    private void OnEnable()
     {
         LoadCharacter();
     }
 
     public void LoadCharacter()
     {
-        string selectedCharacterId = "character_000";
+        CustomizeSaveData data = new CustomizeSaveData();
 
         try
         {
@@ -33,22 +42,27 @@ public class SelectedCharacterLoader : MonoBehaviour
             {
                 string json = File.ReadAllText(savePath);
 
-                CustomizeSaveData data =
-                    JsonUtility.FromJson<CustomizeSaveData>(json);
-
-                if (data != null &&
-                    !string.IsNullOrEmpty(data.selectedCharacter))
-                {
-                    selectedCharacterId = data.selectedCharacter;
-                }
+                data = JsonUtility.FromJson<CustomizeSaveData>(json)
+                    ?? new CustomizeSaveData();
             }
         }
         catch (System.Exception e)
         {
-            Debug.LogError("[キャラクター読込失敗] " + e.Message);
+            Debug.LogError(
+                "[カスタマイズ読込失敗] " + e.Message
+            );
         }
 
-        // 登録されているキャラクターを検索
+        ApplyCharacter(data.selectedCharacter);
+        ApplyBackground(data.selectedBackground);
+    }
+
+    // キャラクター反映
+    private void ApplyCharacter(string selectedCharacterId)
+    {
+        if (characters == null || characters.Length == 0)
+            return;
+
         CustomizeCharacterData selected = System.Array.Find(
             characters,
             character =>
@@ -57,7 +71,7 @@ public class SelectedCharacterLoader : MonoBehaviour
                 character.live2DModel != null
         );
 
-        // 見つからない場合は最初の有効なモデル
+        // 登録されていない場合は最初の有効なモデル
         if (selected == null)
         {
             selected = System.Array.Find(
@@ -70,11 +84,10 @@ public class SelectedCharacterLoader : MonoBehaviour
 
         if (selected == null)
         {
-            Debug.LogError("Live2Dモデルが登録されていません");
+            Debug.LogWarning("Live2Dモデルが未登録です");
             return;
         }
 
-        // 選択されたキャラクターだけ表示
         foreach (CustomizeCharacterData character in characters)
         {
             if (character != null &&
@@ -88,6 +101,45 @@ public class SelectedCharacterLoader : MonoBehaviour
 
         Debug.Log(
             "[表示キャラクター] " + selected.characterId
+        );
+    }
+
+    // 背景反映
+    private void ApplyBackground(string selectedBackgroundId)
+    {
+        if (backgroundImage == null ||
+            backgrounds == null ||
+            backgrounds.Length == 0)
+        {
+            return;
+        }
+
+        CustomizeBackgroundData selected = System.Array.Find(
+            backgrounds,
+            background =>
+                background != null &&
+                background.backgroundId == selectedBackgroundId &&
+                background.backgroundSprite != null
+        );
+
+        // 登録されていない場合は最初の有効な背景
+        if (selected == null)
+        {
+            selected = System.Array.Find(
+                backgrounds,
+                background =>
+                    background != null &&
+                    background.backgroundSprite != null
+            );
+        }
+
+        if (selected == null)
+            return;
+
+        backgroundImage.sprite = selected.backgroundSprite;
+
+        Debug.Log(
+            "[表示背景] " + selected.backgroundId
         );
     }
 }

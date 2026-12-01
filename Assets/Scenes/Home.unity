@@ -8260,6 +8260,41 @@ MonoBehaviour:
     characterName: "\u9EBA\u7530\u3000\u98DF\u5B50"
     thumbnail: {fileID: 422023470917538399, guid: c4daced4ab3ecd04a95a213cea1cd63e, type: 3}
     live2DModel: {fileID: 1089458575}
+  backgrounds:
+  - backgroundId: background_001
+    backgroundName: "\u58C1\u7D19\uFF11"
+    backgroundSprite: {fileID: 21300000, guid: 2631f7c750d92ea438e0caa99e254ec1, type: 3}
+  - backgroundId: background_002
+    backgroundName: "\u58C1\u7D19\uFF12"
+    backgroundSprite: {fileID: 21300000, guid: 7edb78b51755e2447a30a738df02ac85, type: 3}
+  - backgroundId: background_003
+    backgroundName: "\u58C1\u7D19\uFF13"
+    backgroundSprite: {fileID: 21300000, guid: b48ee78391bee9845b058bcf355dab0b, type: 3}
+  - backgroundId: background_004
+    backgroundName: "\u58C1\u7D19\uFF14"
+    backgroundSprite: {fileID: 21300000, guid: 10ae4462a385d014ea7321506a3d09a7, type: 3}
+  - backgroundId: background_005
+    backgroundName: "\u58C1\u7D19\uFF15"
+    backgroundSprite: {fileID: 21300000, guid: d8fa0d714502e5f40a9204d6924066a4, type: 3}
+  - backgroundId: background_006
+    backgroundName: "\u58C1\u7D19\uFF16"
+    backgroundSprite: {fileID: 21300000, guid: 8e338c7ec7fc1134fb36e97c19f58942, type: 3}
+  - backgroundId: background_007
+    backgroundName: "\u58C1\u7D19\uFF17"
+    backgroundSprite: {fileID: 21300000, guid: 8597d9b9d62875246a28cc1ab84141f8, type: 3}
+  - backgroundId: background_008
+    backgroundName: "\u58C1\u7D19\uFF18"
+    backgroundSprite: {fileID: 21300000, guid: f46e21fcf0f65ae4e821ffee356b39cf, type: 3}
+  - backgroundId: background_009
+    backgroundName: "\u58C1\u7D19\uFF19"
+    backgroundSprite: {fileID: 21300000, guid: b78013af3b3e0ea4592e1f19b286b7d8, type: 3}
+  - backgroundId: background_010
+    backgroundName: "\u58C1\u7D1910"
+    backgroundSprite: {fileID: 21300000, guid: 22a738f48f6cf3543b59671b0e36da11, type: 3}
+  - backgroundId: background_011
+    backgroundName: "\u58C1\u7D19\uFF11\uFF11"
+    backgroundSprite: {fileID: 21300000, guid: 0f1803a5c18b6ad4bb84dc46215693c8, type: 3}
+  backgroundImage: {fileID: 1210282833}
 --- !u!4 &310106647
 Transform:
   m_ObjectHideFlags: 0
@@ -8893,6 +8928,41 @@ MonoBehaviour:
     characterName: 
     thumbnail: {fileID: 0}
     live2DModel: {fileID: 1089458575}
+  backgrounds:
+  - backgroundId: background_001
+    backgroundName: 
+    backgroundSprite: {fileID: 21300000, guid: 2631f7c750d92ea438e0caa99e254ec1, type: 3}
+  - backgroundId: background_002
+    backgroundName: 
+    backgroundSprite: {fileID: 21300000, guid: 7edb78b51755e2447a30a738df02ac85, type: 3}
+  - backgroundId: background_003
+    backgroundName: 
+    backgroundSprite: {fileID: 21300000, guid: b48ee78391bee9845b058bcf355dab0b, type: 3}
+  - backgroundId: background_004
+    backgroundName: 
+    backgroundSprite: {fileID: 21300000, guid: 10ae4462a385d014ea7321506a3d09a7, type: 3}
+  - backgroundId: background_005
+    backgroundName: 
+    backgroundSprite: {fileID: 21300000, guid: d8fa0d714502e5f40a9204d6924066a4, type: 3}
+  - backgroundId: background_006
+    backgroundName: 
+    backgroundSprite: {fileID: 21300000, guid: 8e338c7ec7fc1134fb36e97c19f58942, type: 3}
+  - backgroundId: background_007
+    backgroundName: 
+    backgroundSprite: {fileID: 21300000, guid: 8597d9b9d62875246a28cc1ab84141f8, type: 3}
+  - backgroundId: background_008
+    backgroundName: 
+    backgroundSprite: {fileID: 21300000, guid: f46e21fcf0f65ae4e821ffee356b39cf, type: 3}
+  - backgroundId: background_009
+    backgroundName: 
+    backgroundSprite: {fileID: 21300000, guid: b78013af3b3e0ea4592e1f19b286b7d8, type: 3}
+  - backgroundId: background_010
+    backgroundName: 
+    backgroundSprite: {fileID: 21300000, guid: 22a738f48f6cf3543b59671b0e36da11, type: 3}
+  - backgroundId: background_011
+    backgroundName: 
+    backgroundSprite: {fileID: 21300000, guid: 0f1803a5c18b6ad4bb84dc46215693c8, type: 3}
+  backgroundImage: {fileID: 1210282833}
 --- !u!43 &338844243
 Mesh:
   m_ObjectHideFlags: 0
@@ -25935,7 +26005,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 0f1803a5c18b6ad4bb84dc46215693c8, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
