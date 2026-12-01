@@ -16,6 +16,12 @@ public class CustomizePanelController : MonoBehaviour
     [Header("キャラクター一覧")]
     [SerializeField] private CustomizeCharacterData[] characters;
 
+    [Header("背景一覧")]
+    [SerializeField] private CustomizeBackgroundData[] backgrounds;
+
+    [Header("ホーム画面の背景")]
+    [SerializeField] private Image backgroundImage;
+
     public enum Category
     {
         Character,
@@ -26,17 +32,17 @@ public class CustomizePanelController : MonoBehaviour
     private Category currentCategory;
 
     private string selectedCharacterId = "character_000";
+    private string selectedBackgroundId = "background_000";
 
-    // JSON保存用データ
     [System.Serializable]
     public class CustomizeSaveData
     {
         public string selectedCharacter = "character_000";
+        public string selectedBackground = "background_000";
     }
 
     private CustomizeSaveData saveData = new CustomizeSaveData();
 
-    // 保存先を参照するたびに取得
     private string savePath => Path.Combine(
         Application.streamingAssetsPath,
         "customize.json"
@@ -46,26 +52,32 @@ public class CustomizePanelController : MonoBehaviour
     {
         LoadCustomizeData();
         ApplyCharacter();
-        ClosePanel();
+        ApplyBackground();
     }
 
-    // パネルを開く
+    // カスタマイズ画面を開く
     public void OpenPanel()
     {
         LoadCustomizeData();
+
         ApplyCharacter();
+        ApplyBackground();
 
         customizePanel.SetActive(true);
+
         ShowCharacter();
     }
 
-    // パネルを閉じる
+    // カスタマイズ画面を閉じる
     public void ClosePanel()
     {
         customizePanel.SetActive(false);
     }
 
+    // =========================
     // キャラクター一覧
+    // =========================
+
     public void ShowCharacter()
     {
         currentCategory = Category.Character;
@@ -82,10 +94,12 @@ public class CustomizePanelController : MonoBehaviour
             );
 
             slot.transform.Find("Thumbnail")
-                .GetComponent<Image>().sprite = character.thumbnail;
+                .GetComponent<Image>().sprite =
+                    character.thumbnail;
 
             slot.transform.Find("NameText")
-                .GetComponent<TMP_Text>().text = character.characterName;
+                .GetComponent<TMP_Text>().text =
+                    character.characterName;
 
             slot.transform.Find("SelectedText")
                 .GetComponent<TMP_Text>().text =
@@ -103,14 +117,10 @@ public class CustomizePanelController : MonoBehaviour
         }
     }
 
-    // キャラクター選択
     private void SelectCharacter(CustomizeCharacterData selected)
     {
         if (selected == null || selected.live2DModel == null)
-        {
-            Debug.LogWarning("Live2Dモデルが登録されていません");
             return;
-        }
 
         selectedCharacterId = selected.characterId;
 
@@ -119,7 +129,6 @@ public class CustomizePanelController : MonoBehaviour
         ShowCharacter();
     }
 
-    // 選択したLive2Dモデルを反映
     private void ApplyCharacter()
     {
         foreach (CustomizeCharacterData character in characters)
@@ -134,10 +143,105 @@ public class CustomizePanelController : MonoBehaviour
         }
     }
 
-    // JSONへの保存
+    // =========================
+    // 背景一覧
+    // =========================
+
+    public void ShowBackground()
+    {
+        currentCategory = Category.Background;
+
+        ClearSlots();
+
+        foreach (CustomizeBackgroundData background in backgrounds)
+        {
+            if (background == null)
+                continue;
+
+            GameObject slot = Instantiate(
+                customizeSlotPrefab, content
+            );
+
+            Image thumbnail = slot.transform.Find("Thumbnail")
+                .GetComponent<Image>();
+
+            thumbnail.sprite = background.backgroundSprite;
+            thumbnail.preserveAspect = true;
+
+            slot.transform.Find("NameText")
+                .GetComponent<TMP_Text>().text =
+                    background.backgroundName;
+
+            slot.transform.Find("SelectedText")
+                .GetComponent<TMP_Text>().text =
+                    background.backgroundId == selectedBackgroundId
+                    ? "選択中" : "";
+
+            Button button = slot.GetComponent<Button>();
+
+            button.onClick.RemoveAllListeners();
+
+            button.onClick.AddListener(() =>
+            {
+                SelectBackground(background);
+            });
+        }
+    }
+
+    private void SelectBackground(CustomizeBackgroundData selected)
+    {
+        if (selected == null || selected.backgroundSprite == null)
+            return;
+
+        selectedBackgroundId = selected.backgroundId;
+
+        ApplyBackground();
+        SaveCustomizeData();
+        ShowBackground();
+    }
+
+    private void ApplyBackground()
+    {
+        if (backgroundImage == null)
+            return;
+
+        foreach (CustomizeBackgroundData background in backgrounds)
+        {
+            if (background != null &&
+                background.backgroundId == selectedBackgroundId &&
+                background.backgroundSprite != null)
+            {
+                backgroundImage.sprite =
+                    background.backgroundSprite;
+
+                Debug.Log(
+                    "[背景変更] " + selectedBackgroundId
+                );
+
+                return;
+            }
+        }
+    }
+
+    // =========================
+    // アイテム一覧
+    // =========================
+
+    public void ShowItem()
+    {
+        currentCategory = Category.Item;
+
+        ClearSlots();
+    }
+
+    // =========================
+    // JSON保存
+    // =========================
+
     private void SaveCustomizeData()
     {
         saveData.selectedCharacter = selectedCharacterId;
+        saveData.selectedBackground = selectedBackgroundId;
 
         try
         {
@@ -150,11 +254,9 @@ public class CustomizePanelController : MonoBehaviour
             File.WriteAllText(savePath, json);
 
             Debug.Log(
-                "[カスタマイズ保存成功] " + selectedCharacterId
-            );
-
-            Debug.Log(
-                "[カスタマイズ保存先] " + savePath
+                "[カスタマイズ保存成功] " +
+                selectedCharacterId + " / " +
+                selectedBackgroundId
             );
         }
         catch (System.Exception e)
@@ -165,7 +267,10 @@ public class CustomizePanelController : MonoBehaviour
         }
     }
 
-    // JSONからの読み込み
+    // =========================
+    // JSON読み込み
+    // =========================
+
     private void LoadCustomizeData()
     {
         try
@@ -192,9 +297,16 @@ public class CustomizePanelController : MonoBehaviour
             saveData = new CustomizeSaveData();
         }
 
-        selectedCharacterId = saveData.selectedCharacter;
+        selectedCharacterId =
+            string.IsNullOrEmpty(saveData.selectedCharacter)
+            ? "character_000"
+            : saveData.selectedCharacter;
 
-        // 保存されたキャラクターが存在するか確認
+        selectedBackgroundId =
+            string.IsNullOrEmpty(saveData.selectedBackground)
+            ? "background_000"
+            : saveData.selectedBackground;
+
         bool characterExists = System.Array.Exists(
             characters,
             character =>
@@ -203,7 +315,6 @@ public class CustomizePanelController : MonoBehaviour
                 character.live2DModel != null
         );
 
-        // 存在しない場合は最初の有効なキャラクターを選択
         if (!characterExists)
         {
             foreach (CustomizeCharacterData character in characters)
@@ -217,32 +328,22 @@ public class CustomizePanelController : MonoBehaviour
             }
         }
 
-        // JSONが存在しない場合は新規作成
         if (!File.Exists(savePath))
         {
             SaveCustomizeData();
         }
 
         Debug.Log(
-            "[カスタマイズ読込] " + selectedCharacterId
+            "[カスタマイズ読込] " +
+            selectedCharacterId + " / " +
+            selectedBackgroundId
         );
     }
 
-    // 背景一覧
-    public void ShowBackground()
-    {
-        currentCategory = Category.Background;
-        ClearSlots();
-    }
-
-    // アイテム一覧
-    public void ShowItem()
-    {
-        currentCategory = Category.Item;
-        ClearSlots();
-    }
-
+    // =========================
     // 一覧の初期化
+    // =========================
+
     private void ClearSlots()
     {
         foreach (Transform child in content)
