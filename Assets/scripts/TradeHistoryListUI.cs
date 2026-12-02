@@ -137,7 +137,9 @@ public class TradeHistoryListUI : MonoBehaviour
                                 trade.dateTime,
                                 trade.type,
                                 trade.quantity,
-                                trade.price
+                                trade.price,
+                                trade.stockName,
+                                trade.realizedProfit
                             );
                         }
 
