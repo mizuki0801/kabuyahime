@@ -28,6 +28,11 @@ public class LiveCommentController : MonoBehaviour
         public string selectedCharacter = "character_000";
     }
 
+    [Header("AI API Settings")]
+    [SerializeField] private AIAPIManager aiAPIManager;
+    [SerializeField] private string userId = "test_user";
+    private bool isAIRequesting;
+
     [Header("Test Settings")]
     [SerializeField] private bool enableTestAIReply = false;
 
@@ -74,6 +79,9 @@ public class LiveCommentController : MonoBehaviour
             Application.persistentDataPath,
             "user.json"
         );
+
+        if (aiAPIManager == null)
+            aiAPIManager = FindFirstObjectByType<AIAPIManager>();
 
         LoadSelectedCharacterName();
         LoadUserData();
@@ -347,6 +355,14 @@ public class LiveCommentController : MonoBehaviour
         if (!hasMessage && !hasGift)
             return;
 
+        if (hasMessage && !enableTestAIReply && isAIRequesting)
+        {
+            Debug.Log("【会話AI】回答生成中です");
+            return;
+        }
+
+        LoadSelectedCharacterName();
+
         if (hasGift)
         {
             int price = GetGiftPrice(selectedGiftIndex);
@@ -415,7 +431,46 @@ public class LiveCommentController : MonoBehaviour
             );
         }
 
+        else if (hasMessage)
+        {
+            RequestAIReply(message);
+        }
+        else if (hasGift)
+        {
+            AddComment(aiCharacterName, "スパチャありがとうございます！");
+        }
+
         ClearGiftSelection();
+    }
+
+    private void RequestAIReply(string message)
+    {
+        if (aiAPIManager == null || !aiAPIManager.isActiveAndEnabled ||
+            string.IsNullOrWhiteSpace(userId))
+        {
+            AddComment(aiCharacterName, "AI接続が未設定です。");
+            return;
+        }
+
+        string replyName = aiCharacterName;
+        isAIRequesting = true;
+        Debug.Log("【会話AI】回答生成開始");
+        aiAPIManager.RequestChat(userId, message,
+            answer =>
+            {
+                if (this == null) return;
+                isAIRequesting = false;
+                string reply = answer.Replace("\r\n", " ").Replace("\n", " ").Replace("\r", " ").Trim();
+                AddComment(replyName, reply);
+                Debug.Log("【会話AI】回答表示完了");
+            },
+            error =>
+            {
+                if (this == null) return;
+                isAIRequesting = false;
+                AddComment(replyName, "回答を取得できませんでした。もう一度コメントしてください。");
+                Debug.LogError("【会話AI】" + error);
+            });
     }
 
     private string GetGiftDisplayName(string objectName)

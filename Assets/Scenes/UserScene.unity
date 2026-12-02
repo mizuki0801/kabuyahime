@@ -9292,6 +9292,7 @@ GameObject:
   - component: {fileID: 1210282832}
   - component: {fileID: 1210282834}
   - component: {fileID: 1210282833}
+  - component: {fileID: 1210282835}
   m_Layer: 5
   m_Name: Background
   m_TagString: Untagged
@@ -9338,7 +9339,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 0f1803a5c18b6ad4bb84dc46215693c8, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -9356,6 +9357,54 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1210282831}
   m_CullTransparentMesh: 1
+--- !u!114 &1210282835
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1210282831}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11723deb8f8a61d4a96a71fe544b25d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectedCharacterLoader
+  characters: []
+  backgrounds:
+  - backgroundId: background_001
+    backgroundName: 
+    backgroundSprite: {fileID: 21300000, guid: 2631f7c750d92ea438e0caa99e254ec1, type: 3}
+  - backgroundId: background_002
+    backgroundName: 
+    backgroundSprite: {fileID: 21300000, guid: 7edb78b51755e2447a30a738df02ac85, type: 3}
+  - backgroundId: background_003
+    backgroundName: 
+    backgroundSprite: {fileID: 21300000, guid: b48ee78391bee9845b058bcf355dab0b, type: 3}
+  - backgroundId: background_004
+    backgroundName: 
+    backgroundSprite: {fileID: 21300000, guid: 10ae4462a385d014ea7321506a3d09a7, type: 3}
+  - backgroundId: background_005
+    backgroundName: 
+    backgroundSprite: {fileID: 21300000, guid: d8fa0d714502e5f40a9204d6924066a4, type: 3}
+  - backgroundId: background_006
+    backgroundName: 
+    backgroundSprite: {fileID: 21300000, guid: 8e338c7ec7fc1134fb36e97c19f58942, type: 3}
+  - backgroundId: background_007
+    backgroundName: 
+    backgroundSprite: {fileID: 21300000, guid: 8597d9b9d62875246a28cc1ab84141f8, type: 3}
+  - backgroundId: background_008
+    backgroundName: 
+    backgroundSprite: {fileID: 21300000, guid: f46e21fcf0f65ae4e821ffee356b39cf, type: 3}
+  - backgroundId: background_009
+    backgroundName: 
+    backgroundSprite: {fileID: 21300000, guid: b78013af3b3e0ea4592e1f19b286b7d8, type: 3}
+  - backgroundId: background_010
+    backgroundName: 
+    backgroundSprite: {fileID: 21300000, guid: 22a738f48f6cf3543b59671b0e36da11, type: 3}
+  - backgroundId: background_011
+    backgroundName: 
+    backgroundSprite: {fileID: 21300000, guid: 0f1803a5c18b6ad4bb84dc46215693c8, type: 3}
+  backgroundImage: {fileID: 1210282833}
 --- !u!114 &1225939588
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9707,8 +9756,55 @@ MonoBehaviour:
   commentContent: {fileID: 492524816}
   commentPrefab: {fileID: 3480673519490070007, guid: 46146e5cc2c8d05419d421f190db06d3, type: 3}
   userName: "\u3042\u306A\u305F"
-  aiCharacterName: "\u9EBA\u7530\u3000\u98DF\u5B50"
-  enableTestAIReply: 1
+  aiCharacterName: 
+  characters:
+  - characterId: character_001
+    characterName: "\u611B\u7530\u3000\u5F8B"
+    thumbnail: {fileID: 0}
+    live2DModel: {fileID: 1430689097}
+  - characterId: character_002
+    characterName: "\u4E0D\u52D5\u3000\u5BB6\u592A"
+    thumbnail: {fileID: 0}
+    live2DModel: {fileID: 917814838}
+  - characterId: character_003
+    characterName: "\u533B\u591A\u3000\u76F4\u5B50"
+    thumbnail: {fileID: 0}
+    live2DModel: {fileID: 1389772704}
+  - characterId: character_004
+    characterName: "\u6559\u3000\u4EAC\u9999"
+    thumbnail: {fileID: 0}
+    live2DModel: {fileID: 1795907832}
+  - characterId: character_005
+    characterName: "\u679C\u5948\u3000\u611B"
+    thumbnail: {fileID: 0}
+    live2DModel: {fileID: 1104064715}
+  - characterId: character_006
+    characterName: "\u7523\u5DE5\u3000\u9271\u5927"
+    thumbnail: {fileID: 0}
+    live2DModel: {fileID: 393902484}
+  - characterId: character_007
+    characterName: "\u7530\u4E2D\u3000\u4F0A\u5948\u7A42"
+    thumbnail: {fileID: 0}
+    live2DModel: {fileID: 2018314356}
+  - characterId: character_008
+    characterName: "\u771F\u6311\u3000\u6226\u592A"
+    thumbnail: {fileID: 0}
+    live2DModel: {fileID: 2139577807}
+  - characterId: character_009
+    characterName: "\u6307\u63EE\u3000\u56DB\u97F3"
+    thumbnail: {fileID: 0}
+    live2DModel: {fileID: 785053589}
+  - characterId: character_010
+    characterName: "\u821E\u539F\u3000\u5B88\u7F8E"
+    thumbnail: {fileID: 0}
+    live2DModel: {fileID: 1329305106}
+  - characterId: character_011
+    characterName: "\u9EBA\u7530\u3000\u98DF\u5B50"
+    thumbnail: {fileID: 0}
+    live2DModel: {fileID: 1863962319}
+  aiAPIManager: {fileID: 1791126947}
+  userId: test_user
+  enableTestAIReply: 0
   giftGrid: {fileID: 1566763007}
   selectedGiftColor: {r: 1, g: 0.82, b: 0.35, a: 1}
   coinBalanceText: {fileID: 1969827627}
@@ -12657,6 +12753,52 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1767236551}
   m_CullTransparentMesh: 1
+--- !u!1 &1791126946
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1791126948}
+  - component: {fileID: 1791126947}
+  m_Layer: 0
+  m_Name: AIAPIManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1791126947
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1791126946}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f5e7d6b0fca5544caed9ac5d2fdcc3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AIAPIManager
+  baseUrl: http://127.0.0.1:8001
+  timeoutSeconds: 150
+--- !u!4 &1791126948
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1791126946}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 230.3023, y: 149.81538, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1795907831
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14437,6 +14579,8 @@ MonoBehaviour:
     characterName: 
     thumbnail: {fileID: 0}
     live2DModel: {fileID: 1863962319}
+  backgrounds: []
+  backgroundImage: {fileID: 0}
 --- !u!114 &1983195111
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16070,3 +16214,4 @@ SceneRoots:
   - {fileID: 1795907831}
   - {fileID: 2018314355}
   - {fileID: 1120317989}
+  - {fileID: 1791126948}
