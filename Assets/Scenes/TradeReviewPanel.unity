@@ -2543,6 +2543,7 @@ MonoBehaviour:
   coinText: {fileID: 641963681}
   coinType: 1
   debugMode: 1
+  refreshInterval: 0.5
 --- !u!114 &641963681
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5185,6 +5186,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 259972032e0cf4d46a78992e444d418a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TradeDetailUI
+  stockNameText: {fileID: 1981759159}
+  tradeDateText: {fileID: 360463557}
+  tradeTypeBadge: {fileID: 614951899}
+  tradeTypeText: {fileID: 1870680133}
+  buyColor: {r: 0.13333334, g: 0.54509807, b: 0.13333334, a: 1}
+  sellColor: {r: 0.78431374, g: 0.19607843, b: 0.19607843, a: 1}
+  quantityLabelText: {fileID: 828255970}
+  quantityValueText: {fileID: 1745902029}
+  priceLabelText: {fileID: 2133656972}
+  priceValueText: {fileID: 1744120088}
+  averagePriceLabelText: {fileID: 478079536}
+  averagePriceValueText: {fileID: 2014540905}
   profitPanel: {fileID: 1830933547}
   realizedProfitValueText: {fileID: 637391411}
   profitBackgroundColor: {r: 0.6666667, g: 0.88235295, b: 0.7058824, a: 1}
@@ -5626,6 +5639,7 @@ MonoBehaviour:
   coinText: {fileID: 1692599115}
   coinType: 0
   debugMode: 1
+  refreshInterval: 0.5
 --- !u!1 &1744120086
 GameObject:
   m_ObjectHideFlags: 0
