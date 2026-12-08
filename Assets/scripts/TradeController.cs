@@ -2,6 +2,8 @@
 using System.IO;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
+using System.Collections.Generic;
 
 public class TradeController : MonoBehaviour
 {
@@ -65,6 +67,39 @@ public class TradeHistoryData
 }
 
 
+    [Header("保有株一覧")]
+    [SerializeField] private Transform holdingsContent;
+    [SerializeField] private Button holdingItemTemplate;
+    [SerializeField] private SellQuantityController sellQuantityController;
+    [SerializeField] private TMP_Text templateNameText;
+    [SerializeField] private TMP_Text templateQuantityText;
+    [SerializeField] private TMP_Text templateProfitText;
+    private readonly List<Button> holdingRows = new List<Button>();
+    private readonly Dictionary<string, int> holdingQuotes = new Dictionary<string, int>();
+
+    private float nextHoldingQuoteCheck;
+
+    private void Update()
+    {
+        if (Time.unscaledTime < nextHoldingQuoteCheck) return;
+        nextHoldingQuoteCheck = Time.unscaledTime + 15f;
+        if (holdingsData == null || holdingsData.holdings == null || stockApiManager == null) return;
+        foreach (HoldingData holding in holdingsData.holdings)
+            if (holding != null && holding.quantity > 0)
+                stockApiManager.RequestHoldingQuote(holding.ticker, this);
+    }
+
+    public void ApplyHoldingQuote(string ticker, float price)
+    {
+        ticker = NormalizeTicker(ticker);
+        if (string.IsNullOrEmpty(ticker) || float.IsNaN(price) || float.IsInfinity(price) || price <= 0 || price >= int.MaxValue) return;
+        int rounded = Mathf.RoundToInt(price);
+        if (rounded <= 0) return;
+        if (holdingQuotes.TryGetValue(ticker, out int previous) && previous == rounded) return;
+        holdingQuotes[ticker] = rounded;
+        RefreshHoldingsList();
+    }
+
     private int quantity = 100;
     private int stockPrice;
     private int buyingPower;
@@ -108,6 +143,7 @@ public class TradeHistoryData
     private void Start()
     {
         UpdateAllTexts();
+        RefreshHoldingsList();
     }
 
     // =====================================
@@ -608,6 +644,7 @@ public class TradeHistoryData
 
         UpdateAllTexts();
 
+        RefreshHoldingsList();
         Debug.Log(
             $"【購入成功】銘柄:{selectedTicker} 株数:{quantity} " +
             $"購入単価:{stockPrice:N0} 購入金額:{totalPrice:N0} " +
@@ -730,13 +767,19 @@ public class TradeHistoryData
         }
 
         if (selectedStockNameText != null)
-            selectedStockNameText.text = selectedStockName;
+            selectedStockNameText.text = DisplayStockName(selectedStockName);
 
         // API側だけで銘柄変更された場合、前の企業説明を残さない。
         if (changedTicker && companyDescriptionText != null)
             companyDescriptionText.text = "株価を取得しています...";
 
         OnOrderChanged();
+    }
+
+    private static string DisplayStockName(string name)
+    {
+        return System.Text.RegularExpressions.Regex.Replace(
+            name ?? "", @"\s*[（(][0-9]{4}(?:\.T)?[）)]\s*$", "").Trim();
     }
 
     private static string NormalizeTicker(string ticker)
@@ -766,7 +809,9 @@ public class TradeHistoryData
 
         stockPrice = Mathf.RoundToInt(newPrice);
         apiQuoteReady = stockPrice > 0;
+        if (apiQuoteReady) holdingQuotes[selectedTicker] = stockPrice;
         OnOrderChanged();
+        RefreshHoldingsList();
         if (enableDiagnostics)
             Debug.Log($"【API株価反映】{selectedTicker} / {stockPrice:N0}円");
     }
@@ -857,7 +902,7 @@ public class TradeHistoryData
 
         if (selectedStockNameText != null)
         {
-            selectedStockNameText.text = stockName;
+            selectedStockNameText.text = DisplayStockName(stockName);
         }
 
         if (companyDescriptionText != null)
@@ -874,6 +919,75 @@ public class TradeHistoryData
             stockApiManager.GetStockPrice(ticker);
         else
             Debug.LogError("【株価取得不可】StockApiManagerが見つかりません。購入は無効です。");
+    }
+
+    // JSONを基準に保有株一覧を再構築する。
+    public void RefreshHoldingsList()
+    {
+        if (holdingItemTemplate == null || holdingsContent == null) return;
+        holdingItemTemplate.gameObject.SetActive(false);
+        foreach (Button row in holdingRows)
+        {
+            if (row == null) continue;
+            row.gameObject.SetActive(false);
+            Destroy(row.gameObject);
+        }
+        holdingRows.Clear();
+        if (!LoadHoldings()) return;
+
+        foreach (HoldingData holding in holdingsData.holdings)
+        {
+            if (holding.quantity <= 0) continue;
+            string ticker = NormalizeTicker(holding.ticker);
+            Button row = Instantiate(holdingItemTemplate, holdingsContent);
+            holdingRows.Add(row);
+            TMP_Text[] source = holdingItemTemplate.GetComponentsInChildren<TMP_Text>(true);
+            TMP_Text[] target = row.GetComponentsInChildren<TMP_Text>(true);
+            TMP_Text nameText = ResolveHoldingText(source, target, templateNameText, 0);
+            TMP_Text countText = ResolveHoldingText(source, target, templateQuantityText, 1);
+            TMP_Text profitText = ResolveHoldingText(source, target, templateProfitText, 2);
+            if (nameText != null) nameText.text = DisplayStockName(holding.name);
+            if (countText != null) countText.text = holding.quantity.ToString("N0") + "株";
+            if (profitText != null)
+            {
+                int price;
+                if (holdingQuotes.TryGetValue(ticker, out price))
+                {
+                    double profit = (price - (double)holding.averagePurchasePrice) * holding.quantity;
+                    profitText.text = (profit > 0 ? "+" : "") + profit.ToString("N0") + "円";
+                    profitText.color = profit > 0 ? new Color32(46,180,100,255) :
+                        profit < 0 ? new Color32(220,65,65,255) : Color.black;
+                }
+                else
+                {
+                    profitText.text = "株価取得中";
+                    if (stockApiManager != null) stockApiManager.RequestHoldingQuote(ticker, this);
+                }
+            }
+            // 元のInspectorの画面切替イベントを維持する。
+            row.onClick.AddListener(() => SelectHoldingForSale(ticker));
+            row.gameObject.SetActive(true);
+        }
+    }
+
+    private TMP_Text ResolveHoldingText(TMP_Text[] source, TMP_Text[] target,
+        TMP_Text reference, int fallbackIndex)
+    {
+        int index = reference != null ? Array.IndexOf(source, reference) : fallbackIndex;
+        return index >= 0 && index < target.Length ? target[index] : null;
+    }
+
+    private void SelectHoldingForSale(string ticker)
+    {
+        BeginQuoteRequest(ticker);
+        if (sellQuantityController != null)
+        {
+            sellQuantityController.selectedTicker = ticker;
+            sellQuantityController.RefreshData();
+        }
+        if (stockApiManager == null)
+            stockApiManager = FindFirstObjectByType<StockApiManager>();
+        if (stockApiManager != null) stockApiManager.GetStockPrice(ticker);
     }
 
     public bool TryGetHolding(
@@ -1092,6 +1206,7 @@ public class TradeHistoryData
         }
 
         UpdateAllTexts();
+        RefreshHoldingsList();
         Debug.Log($"【推し活コイン加算】+{earnedOshiCoins:N0} / 損益:{realizedProfit:N0}円");
 
         Debug.Log(

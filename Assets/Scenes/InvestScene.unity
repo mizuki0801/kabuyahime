@@ -4009,6 +4009,7 @@ MonoBehaviour:
   coinText: {fileID: 441487163}
   coinType: 1
   debugMode: 1
+  refreshInterval: 0.5
 --- !u!114 &441487163
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5424,7 +5425,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 1575244264}
   m_Direction: 0
   m_Value: 0
-  m_Size: 1
+  m_Size: 0.9999998
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -8283,7 +8284,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u30C8\u30E8\u30BF\u81EA\u52D5\u8ECA"
+  m_text: "\u30C8\u30E8\u30BF\u81EA\u52D5\u8ECA\n"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6deb763256e62394285a2b23ee948ce9, type: 2}
   m_sharedMaterial: {fileID: -8795162365566288377, guid: 6deb763256e62394285a2b23ee948ce9, type: 2}
@@ -9420,6 +9421,12 @@ MonoBehaviour:
   holdingsFileName: holdings.json
   stockApiManager: {fileID: 0}
   enableDiagnostics: 1
+  holdingsContent: {fileID: 0}
+  holdingItemTemplate: {fileID: 0}
+  sellQuantityController: {fileID: 0}
+  templateNameText: {fileID: 0}
+  templateQuantityText: {fileID: 0}
+  templateProfitText: {fileID: 0}
 --- !u!1 &1050121762
 GameObject:
   m_ObjectHideFlags: 0
@@ -11000,6 +11007,7 @@ MonoBehaviour:
   coinText: {fileID: 1216046656}
   coinType: 0
   debugMode: 1
+  refreshInterval: 0.5
 --- !u!1 &1218535696
 GameObject:
   m_ObjectHideFlags: 0
@@ -12313,6 +12321,12 @@ MonoBehaviour:
   holdingsFileName: holdings.json
   stockApiManager: {fileID: 0}
   enableDiagnostics: 1
+  holdingsContent: {fileID: 365261239}
+  holdingItemTemplate: {fileID: 1082327755}
+  sellQuantityController: {fileID: 0}
+  templateNameText: {fileID: 966004758}
+  templateQuantityText: {fileID: 275966239}
+  templateProfitText: {fileID: 1339250696}
 --- !u!1 &1335611564
 GameObject:
   m_ObjectHideFlags: 0
@@ -12483,8 +12497,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.25058618}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -48, y: -23.155}
-  m_SizeDelta: {x: 200, y: 18}
+  m_AnchoredPosition: {x: 0.46, y: -23.366}
+  m_SizeDelta: {x: 296.921, y: 18.421}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1339250696
 MonoBehaviour:
@@ -15026,6 +15040,7 @@ MonoBehaviour:
   coinText: {fileID: 1692599115}
   coinType: 0
   debugMode: 1
+  refreshInterval: 0.5
 --- !u!1 &1753179829
 GameObject:
   m_ObjectHideFlags: 0
