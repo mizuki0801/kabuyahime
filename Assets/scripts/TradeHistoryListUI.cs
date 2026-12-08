@@ -1,4 +1,3 @@
-
 using System;
 using System.IO;
 using UnityEngine;
@@ -122,13 +121,31 @@ public class TradeHistoryListUI : MonoBehaviour
                     trade.realizedProfit
                 );
 
-                double profit = trade.realizedProfit;
-
                 if (item.button != null)
                 {
                     item.button.onClick.AddListener(() =>
                     {
-                        // 取引IDを使って振り返りを読み込む
+                        // =========================
+                        // 取引詳細を更新
+                        // =========================
+
+                        if (tradeDetailUI != null)
+                        {
+                            tradeDetailUI.SetTradeDetails(
+                                trade.type,
+                                trade.stockName,
+                                trade.dateTime,
+                                trade.quantity,
+                                trade.price,
+                                trade.averagePurchasePrice,
+                                trade.realizedProfit
+                            );
+                        }
+
+                        // =========================
+                        // 振り返り・AIフィードバック
+                        // =========================
+
                         if (tradeReflectionManager != null)
                         {
                             tradeReflectionManager.SelectTrade(
@@ -143,13 +160,10 @@ public class TradeHistoryListUI : MonoBehaviour
                             );
                         }
 
-                        // 実現損益を更新
-                        if (tradeDetailUI != null)
-                        {
-                            tradeDetailUI.SetProfit(profit);
-                        }
-
+                        // =========================
                         // グラフ表示
+                        // =========================
+
                         if (tradeChartController != null)
                         {
                             DateTime startDate;
@@ -212,7 +226,10 @@ public class TradeHistoryListUI : MonoBehaviour
         }
     }
 
+    // =====================================
     // 購入・売却履歴をグラフ側に渡す
+    // =====================================
+
     private void SendTradeMarkers(
         TradeData[] trades,
         int selectedIndex,
@@ -259,7 +276,10 @@ public class TradeHistoryListUI : MonoBehaviour
         }
     }
 
+    // =====================================
     // 選択した取引の保有期間を取得
+    // =====================================
+
     private bool TryGetHoldingPeriod(
         TradeData[] trades,
         int selectedIndex,
