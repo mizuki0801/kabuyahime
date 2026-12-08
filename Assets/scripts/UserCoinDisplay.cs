@@ -16,6 +16,9 @@ public class UserCoinDisplay : MonoBehaviour
     [Header("デバッグ設定")]
     [SerializeField] private bool debugMode = true;
 
+    [Header("自動更新間隔（秒）")]
+    [SerializeField] private float refreshInterval = 0.5f;
+
     public enum CoinType
     {
         Investment,
@@ -31,14 +34,29 @@ public class UserCoinDisplay : MonoBehaviour
 
     private int loadedCoins;
     private string jsonPath;
+    private string lastJson;
+    private Coroutine refreshCoroutine;
 
-    private void Start()
+    private void OnEnable()
     {
+        jsonPath = Path.Combine(
+            Application.streamingAssetsPath,
+            "user.json"
+        );
+
+        lastJson = null;
+
         LoadCoins();
 
-        if (debugMode)
+        refreshCoroutine = StartCoroutine(AutoRefresh());
+    }
+
+    private void OnDisable()
+    {
+        if (refreshCoroutine != null)
         {
-            StartCoroutine(CheckTextOverwrite());
+            StopCoroutine(refreshCoroutine);
+            refreshCoroutine = null;
         }
     }
 
@@ -47,10 +65,6 @@ public class UserCoinDisplay : MonoBehaviour
         jsonPath = Path.Combine(
             Application.streamingAssetsPath,
             "user.json"
-        );
-
-        Debug.Log(
-            "【JSON読込先】" + jsonPath
         );
 
         if (!File.Exists(jsonPath))
@@ -66,10 +80,6 @@ public class UserCoinDisplay : MonoBehaviour
         {
             string json = File.ReadAllText(jsonPath);
 
-            Debug.Log(
-                "【JSON内容】" + json
-            );
-
             UserData data =
                 JsonUtility.FromJson<UserData>(json);
 
@@ -81,20 +91,28 @@ public class UserCoinDisplay : MonoBehaviour
                 return;
             }
 
-            loadedCoins = coinType == CoinType.Investment
+            int newCoins = coinType == CoinType.Investment
                 ? data.investmentCoins
                 : data.oshiCoins;
 
-            Debug.Log(
-                $"【コイン読込成功】{coinType}: {loadedCoins}"
-            );
+            if (debugMode && 
+                (lastJson == null || loadedCoins != newCoins))
+            {
+                Debug.Log(
+                    $"【コイン更新】{coinType}: " +
+                    $"{loadedCoins} → {newCoins}"
+                );
+            }
+
+            loadedCoins = newCoins;
+            lastJson = json;
 
             UpdateCoinText();
         }
         catch (Exception e)
         {
             Debug.LogError(
-                "【JSON読込エラー】" + e
+                "【JSON読込エラー】" + e.Message
             );
         }
     }
@@ -109,47 +127,23 @@ public class UserCoinDisplay : MonoBehaviour
             return;
         }
 
-        coinText.text = loadedCoins.ToString("N0");
+        string newText = loadedCoins.ToString("N0");
 
-        Debug.Log(
-            $"【表示更新成功】" +
-            $"JSON値:{loadedCoins} / " +
-            $"表示値:{coinText.text} / " +
-            $"対象:{coinText.gameObject.name} / " +
-            $"ファイル:{jsonPath}"
-        );
+        if (coinText.text != newText)
+        {
+            coinText.text = newText;
+        }
     }
 
-    private IEnumerator CheckTextOverwrite()
+    private IEnumerator AutoRefresh()
     {
-        if (coinText == null)
+        while (true)
         {
-            yield break;
-        }
-
-        // 他スクリプトのStart処理後に確認
-        yield return null;
-
-        // 1秒後にも確認
-        yield return new WaitForSeconds(1f);
-
-        string expectedText = loadedCoins.ToString("N0");
-
-        if (coinText.text != expectedText)
-        {
-            Debug.LogWarning(
-                $"【上書き検出】" +
-                $"期待値:{expectedText} / " +
-                $"現在値:{coinText.text} / " +
-                $"対象:{coinText.gameObject.name}"
+            yield return new WaitForSecondsRealtime(
+                Mathf.Max(0.1f, refreshInterval)
             );
-        }
-        else
-        {
-            Debug.Log(
-                $"【表示維持確認】{coinText.gameObject.name}: " +
-                coinText.text
-            );
+
+            LoadCoins();
         }
     }
 }
