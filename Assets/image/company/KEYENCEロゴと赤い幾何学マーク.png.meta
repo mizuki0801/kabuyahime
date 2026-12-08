@@ -1,0 +1,390 @@
+fileFormatVersion: 2
+guid: 1b812762cc7544d4798b2c22afdfabf6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7364715285374108057
+    second: "KEYENCE\u30ED\u30B4\u3068\u8D64\u3044\u5E7E\u4F55\u5B66\u30DE\u30FC\u30AF_0"
+  - first:
+      213: 6761995170575838861
+    second: "KEYENCE\u30ED\u30B4\u3068\u8D64\u3044\u5E7E\u4F55\u5B66\u30DE\u30FC\u30AF_1"
+  - first:
+      213: -3594063719258130160
+    second: "KEYENCE\u30ED\u30B4\u3068\u8D64\u3044\u5E7E\u4F55\u5B66\u30DE\u30FC\u30AF_2"
+  - first:
+      213: -8325770402532234606
+    second: "KEYENCE\u30ED\u30B4\u3068\u8D64\u3044\u5E7E\u4F55\u5B66\u30DE\u30FC\u30AF_3"
+  - first:
+      213: 6420846879364167211
+    second: "KEYENCE\u30ED\u30B4\u3068\u8D64\u3044\u5E7E\u4F55\u5B66\u30DE\u30FC\u30AF_4"
+  - first:
+      213: -3787427704479212744
+    second: "KEYENCE\u30ED\u30B4\u3068\u8D64\u3044\u5E7E\u4F55\u5B66\u30DE\u30FC\u30AF_5"
+  - first:
+      213: 4332443305986432777
+    second: "KEYENCE\u30ED\u30B4\u3068\u8D64\u3044\u5E7E\u4F55\u5B66\u30DE\u30FC\u30AF_6"
+  - first:
+      213: 8711728025308460506
+    second: "KEYENCE\u30ED\u30B4\u3068\u8D64\u3044\u5E7E\u4F55\u5B66\u30DE\u30FC\u30AF_7"
+  - first:
+      213: -7575160208740773546
+    second: "KEYENCE\u30ED\u30B4\u3068\u8D64\u3044\u5E7E\u4F55\u5B66\u30DE\u30FC\u30AF_8"
+  - first:
+      213: -7749233794803502232
+    second: "KEYENCE\u30ED\u30B4\u3068\u8D64\u3044\u5E7E\u4F55\u5B66\u30DE\u30FC\u30AF_9"
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: "KEYENCE\u30ED\u30B4\u3068\u8D64\u3044\u5E7E\u4F55\u5B66\u30DE\u30FC\u30AF_0"
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 264
+        width: 737
+        height: 898
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9910d983889b43660800000000000000
+      internalID: 7364715285374108057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "KEYENCE\u30ED\u30B4\u3068\u8D64\u3044\u5E7E\u4F55\u5B66\u30DE\u30FC\u30AF_1"
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 417
+        width: 25
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8e6413f7ce67dd50800000000000000
+      internalID: 6761995170575838861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "KEYENCE\u30ED\u30B4\u3068\u8D64\u3044\u5E7E\u4F55\u5B66\u30DE\u30FC\u30AF_2"
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 423
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 019ff79e6125f1ec0800000000000000
+      internalID: -3594063719258130160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "KEYENCE\u30ED\u30B4\u3068\u8D64\u3044\u5E7E\u4F55\u5B66\u30DE\u30FC\u30AF_3"
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 343
+        width: 19
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29aea934eebe47c80800000000000000
+      internalID: -8325770402532234606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "KEYENCE\u30ED\u30B4\u3068\u8D64\u3044\u5E7E\u4F55\u5B66\u30DE\u30FC\u30AF_4"
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 324
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b263da9b73e6b1950800000000000000
+      internalID: 6420846879364167211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "KEYENCE\u30ED\u30B4\u3068\u8D64\u3044\u5E7E\u4F55\u5B66\u30DE\u30FC\u30AF_5"
+      rect:
+        serializedVersion: 2
+        x: 567
+        y: 509
+        width: 161
+        height: 218
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83b1b06c19a507bc0800000000000000
+      internalID: -3787427704479212744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "KEYENCE\u30ED\u30B4\u3068\u8D64\u3044\u5E7E\u4F55\u5B66\u30DE\u30FC\u30AF_6"
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 31
+        width: 628
+        height: 873
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90f17d68b3eef1c30800000000000000
+      internalID: 4332443305986432777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "KEYENCE\u30ED\u30B4\u3068\u8D64\u3044\u5E7E\u4F55\u5B66\u30DE\u30FC\u30AF_7"
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 473
+        width: 175
+        height: 254
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad573587b7646e870800000000000000
+      internalID: 8711728025308460506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "KEYENCE\u30ED\u30B4\u3068\u8D64\u3044\u5E7E\u4F55\u5B66\u30DE\u30FC\u30AF_8"
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 260
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6511551dcef9fd690800000000000000
+      internalID: -7575160208740773546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "KEYENCE\u30ED\u30B4\u3068\u8D64\u3044\u5E7E\u4F55\u5B66\u30DE\u30FC\u30AF_9"
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 256
+        width: 22
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 863f84bbbe0357490800000000000000
+      internalID: -7749233794803502232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      "KEYENCE\u30ED\u30B4\u3068\u8D64\u3044\u5E7E\u4F55\u5B66\u30DE\u30FC\u30AF_0": 7364715285374108057
+      "KEYENCE\u30ED\u30B4\u3068\u8D64\u3044\u5E7E\u4F55\u5B66\u30DE\u30FC\u30AF_1": 6761995170575838861
+      "KEYENCE\u30ED\u30B4\u3068\u8D64\u3044\u5E7E\u4F55\u5B66\u30DE\u30FC\u30AF_2": -3594063719258130160
+      "KEYENCE\u30ED\u30B4\u3068\u8D64\u3044\u5E7E\u4F55\u5B66\u30DE\u30FC\u30AF_3": -8325770402532234606
+      "KEYENCE\u30ED\u30B4\u3068\u8D64\u3044\u5E7E\u4F55\u5B66\u30DE\u30FC\u30AF_4": 6420846879364167211
+      "KEYENCE\u30ED\u30B4\u3068\u8D64\u3044\u5E7E\u4F55\u5B66\u30DE\u30FC\u30AF_5": -3787427704479212744
+      "KEYENCE\u30ED\u30B4\u3068\u8D64\u3044\u5E7E\u4F55\u5B66\u30DE\u30FC\u30AF_6": 4332443305986432777
+      "KEYENCE\u30ED\u30B4\u3068\u8D64\u3044\u5E7E\u4F55\u5B66\u30DE\u30FC\u30AF_7": 8711728025308460506
+      "KEYENCE\u30ED\u30B4\u3068\u8D64\u3044\u5E7E\u4F55\u5B66\u30DE\u30FC\u30AF_8": -7575160208740773546
+      "KEYENCE\u30ED\u30B4\u3068\u8D64\u3044\u5E7E\u4F55\u5B66\u30DE\u30FC\u30AF_9": -7749233794803502232
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
