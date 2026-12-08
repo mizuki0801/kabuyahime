@@ -1,3 +1,34 @@
 {
-    "holdings": []
+    "holdings": [
+        {
+            "ticker": "7203.T",
+            "name": "トヨタ自動車（7203）",
+            "quantity": 100,
+            "averagePurchasePrice": 3419.0
+        },
+        {
+            "ticker": "6758.T",
+            "name": "ソニーグループ（6758）",
+            "quantity": 100,
+            "averagePurchasePrice": 4186.0
+        },
+        {
+            "ticker": "7974.T",
+            "name": "任天堂（7974）",
+            "quantity": 100,
+            "averagePurchasePrice": 8401.0
+        },
+        {
+            "ticker": "8306.T",
+            "name": "三菱UFJ FG（8306）",
+            "quantity": 100,
+            "averagePurchasePrice": 3257.0
+        },
+        {
+            "ticker": "6861.T",
+            "name": "キーエンス（6861）",
+            "quantity": 100,
+            "averagePurchasePrice": 15290.0
+        }
+    ]
 }

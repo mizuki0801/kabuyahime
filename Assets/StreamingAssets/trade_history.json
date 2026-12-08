@@ -164,6 +164,61 @@
             "price": 3428,
             "averagePurchasePrice": 3428.0,
             "realizedProfit": 0.0
+        },
+        {
+            "id": "f421c189-d80b-40cb-ac4f-a84fc277a812",
+            "ticker": "7203.T",
+            "stockName": "トヨタ自動車（7203）",
+            "type": "buy",
+            "dateTime": "2026-12-08 23:41:43",
+            "quantity": 100,
+            "price": 3419,
+            "averagePurchasePrice": 3419.0,
+            "realizedProfit": 0.0
+        },
+        {
+            "id": "8bc8431b-d060-49da-9a69-d8c2cddbf53e",
+            "ticker": "6758.T",
+            "stockName": "ソニーグループ（6758）",
+            "type": "buy",
+            "dateTime": "2026-12-08 23:51:09",
+            "quantity": 100,
+            "price": 4186,
+            "averagePurchasePrice": 4186.0,
+            "realizedProfit": 0.0
+        },
+        {
+            "id": "8f3da49d-31fe-4a44-9711-d8cf1f749556",
+            "ticker": "7974.T",
+            "stockName": "任天堂（7974）",
+            "type": "buy",
+            "dateTime": "2026-12-08 23:51:38",
+            "quantity": 100,
+            "price": 8401,
+            "averagePurchasePrice": 8401.0,
+            "realizedProfit": 0.0
+        },
+        {
+            "id": "d142305f-56ac-4b63-9dc7-ab0018a59246",
+            "ticker": "8306.T",
+            "stockName": "三菱UFJ FG（8306）",
+            "type": "buy",
+            "dateTime": "2026-12-08 23:51:41",
+            "quantity": 100,
+            "price": 3257,
+            "averagePurchasePrice": 3257.0,
+            "realizedProfit": 0.0
+        },
+        {
+            "id": "9807a171-5ec2-4867-88df-8b8236925657",
+            "ticker": "6861.T",
+            "stockName": "キーエンス（6861）",
+            "type": "buy",
+            "dateTime": "2026-12-08 23:51:43",
+            "quantity": 100,
+            "price": 15290,
+            "averagePurchasePrice": 15290.0,
+            "realizedProfit": 0.0
         }
     ]
 }

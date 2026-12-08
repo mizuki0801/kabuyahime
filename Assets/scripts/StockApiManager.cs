@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using System;
 using UnityEngine;
 using UnityEngine.Networking;
@@ -28,6 +29,46 @@ public class StockApiManager : MonoBehaviour
     private string currentTicker = "7203";
     private int latestQuoteRequestId;
     private int latestHistoryRequestId;
+
+    private readonly HashSet<string> holdingRequests = new HashSet<string>();
+    private readonly Dictionary<string, float> holdingRequestTimes = new Dictionary<string, float>();
+
+    public void RequestHoldingQuote(string ticker, TradeController receiver)
+    {
+        ticker = NormalizeTicker(ticker);
+        if (string.IsNullOrEmpty(ticker) || receiver == null || !isActiveAndEnabled) return;
+        if (holdingRequests.Contains(ticker)) return;
+        if (holdingRequestTimes.TryGetValue(ticker, out float last) &&
+            Time.realtimeSinceStartup - last < 15f) return;
+        holdingRequestTimes[ticker] = Time.realtimeSinceStartup;
+        holdingRequests.Add(ticker);
+        StartCoroutine(GetHoldingQuote(ticker, receiver));
+    }
+
+    private IEnumerator GetHoldingQuote(string ticker, TradeController receiver)
+    {
+        try
+        {
+            using (UnityWebRequest request = UnityWebRequest.Get(quoteBaseUrl + ApiTicker(ticker)))
+            {
+                request.timeout = 15;
+                yield return request.SendWebRequest();
+                if (request.result != UnityWebRequest.Result.Success)
+                {
+                    Debug.LogWarning("【保有株価取得失敗】" + ticker + " / " + request.error);
+                    yield break;
+                }
+                StockData data = null;
+                try { data = JsonUtility.FromJson<StockData>(request.downloadHandler.text); }
+                catch (Exception e) { Debug.LogWarning(e.Message); }
+                if (data == null || (!string.IsNullOrEmpty(data.ticker) && NormalizeTicker(data.ticker) != ticker) ||
+                    float.IsNaN(data.price) || float.IsInfinity(data.price) || data.price <= 0 || data.price >= int.MaxValue)
+                    yield break;
+                if (receiver != null) receiver.ApplyHoldingQuote(ticker, data.price);
+            }
+        }
+        finally { holdingRequests.Remove(ticker); }
+    }
 
     private static string NormalizeTicker(string ticker)
     {
