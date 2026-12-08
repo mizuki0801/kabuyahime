@@ -46,10 +46,10 @@ public class LiveCommentController : MonoBehaviour
     [SerializeField] private TMP_Text selectedGiftPriceText;
 
     [Header("Gift Prices (GiftGrid Order)")]
-    [SerializeField] private int[] giftPrices =
+    private int[] giftPrices =
     {
-        10, 30, 50, 100, 200, 500,
-        1000, 2000, 3000, 5000, 8000, 10000
+        50, 100, 500, 1000, 2500, 5000,
+        10000, 20000, 40000, 45000, 60000, 100000
     };
 
     [Header("Settings")]
