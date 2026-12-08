@@ -76,7 +76,7 @@ public class LiveCommentController : MonoBehaviour
     private void Start()
     {
         savePath = Path.Combine(
-            Application.persistentDataPath,
+            Application.streamingAssetsPath,
             "user.json"
         );
 
@@ -205,7 +205,7 @@ public class LiveCommentController : MonoBehaviour
             string json = JsonUtility.ToJson(userData, true);
 
             Directory.CreateDirectory(
-                Application.persistentDataPath
+                Application.streamingAssetsPath
             );
 
             File.WriteAllText(savePath, json);
@@ -365,6 +365,9 @@ public class LiveCommentController : MonoBehaviour
 
         if (hasGift)
         {
+            LoadUserData();
+            UpdateCoinUI();
+
             int price = GetGiftPrice(selectedGiftIndex);
 
             if (price < 0)
