@@ -46,6 +46,15 @@ public class LiveCommentController : MonoBehaviour
     [SerializeField] private WeddingCakeEffect weddingCakeEffect;
     [SerializeField] private DiamondRingEffect diamondRingEffect;
     [SerializeField] private HeroSwordEffect heroSwordEffect;
+    [SerializeField] private InvestmentCrownEffect investmentCrownEffect;
+
+    private readonly string[] investmentCrownThanks =
+    {
+        "素敵な王冠をありがとう！とっても嬉しいよ♡",
+        "キラキラの王冠、ありがとう！大切にするね！",
+        "わぁ、投資の王冠だ！応援ありがとう♡",
+        "素敵なプレゼントをありがとう！これからも一緒に学ぼうね！"
+    };
 
     private readonly string[] heroSwordThanks =
     {
@@ -384,6 +393,7 @@ public class LiveCommentController : MonoBehaviour
         bool isWeddingCake = hasGift && selectedGift.gameObject.name == "Cake";
         bool isDiamondRing = hasGift && selectedGift.gameObject.name == "Fingerring";
         bool isHeroSword = hasGift && selectedGift.gameObject.name == "Soud";
+        bool isInvestmentCrown = hasGift && selectedGift.gameObject.name == "King";
 
         if (!hasMessage && !hasGift)
             return;
@@ -450,6 +460,8 @@ public class LiveCommentController : MonoBehaviour
                 AddDiamondGiftComment(userName, message, price);
             else if (isHeroSword)
                 AddHeroSwordGiftComment(userName, message, price);
+            else if (isInvestmentCrown)
+                AddInvestmentCrownGiftComment(userName, message, price);
             else
                 AddGiftComment(userName, giftMessage);
 
@@ -478,6 +490,14 @@ public class LiveCommentController : MonoBehaviour
                     Debug.LogWarning("【滝】HeroSwordEffectが未設定です。");
                 AddHeroSwordThanksComment();
             }
+            else if (isInvestmentCrown)
+            {
+                if (investmentCrownEffect != null)
+                    investmentCrownEffect.PlayEffect();
+                else
+                    Debug.LogWarning("【流れ星】InvestmentCrownEffectが未設定です。");
+                AddInvestmentCrownThanksComment();
+            }
         }
         else
         {
@@ -491,7 +511,7 @@ public class LiveCommentController : MonoBehaviour
         }
 
         // テスト用：コメント／スパチャ送信後にキャラクターが自動返信する
-        if (isWeddingCake || isDiamondRing || isHeroSword)
+        if (isWeddingCake || isDiamondRing || isHeroSword || isInvestmentCrown)
         {
             // お礼は送信成功時に表示済み。文章付きなら通常のAI会話も維持。
             if (hasMessage && !enableTestAIReply)
@@ -767,6 +787,26 @@ public class LiveCommentController : MonoBehaviour
             yield return null;
         }
         if (item != null) item.maxVisibleCharacters = int.MaxValue;
+    }
+
+    private void AddInvestmentCrownGiftComment(string username, string message, int price)
+    {
+        string text = "<color=#DFFF65><b>━━ ★ CROWN ★ ━━</b></color>\n" +
+            $"<color=#FFE49A><size=115%><b>{price:N0} COIN</b></size></color>\n" +
+            "<color=#E5FF65><size=105%><b>投資の王冠</b></size></color>\n" +
+            $"<color=#FFE49A>{username}から投資の王冠が届きました！</color>";
+        if (!string.IsNullOrEmpty(message)) text += "\n" + message;
+        text += "\n<color=#DFFF65>━━━━━━━━━━</color>";
+        CreateComment(text);
+    }
+
+    private void AddInvestmentCrownThanksComment()
+    {
+        string thanks = investmentCrownThanks[UnityEngine.Random.Range(0, investmentCrownThanks.Length)];
+        string text = $"<color=#F7B3C8>{aiCharacterName}</color>：\n" +
+            "<color=#FFF4BC><b>素敵な王冠をありがとう！</b></color>\n" + thanks;
+        TMP_Text item = CreateComment(text);
+        if (item != null) StartCoroutine(RevealHeroSwordThanks(item));
     }
 
     private TMP_Text CreateComment(string text)
