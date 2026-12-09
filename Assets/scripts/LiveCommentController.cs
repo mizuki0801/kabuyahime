@@ -1,5 +1,6 @@
 
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using TMPro;
@@ -40,6 +41,17 @@ public class LiveCommentController : MonoBehaviour
     [SerializeField] private RectTransform giftGrid;
     [SerializeField] private Color selectedGiftColor =
         new Color(1f, 0.82f, 0.35f, 1f);
+
+    [Header("SuperChat Effects")]
+    [SerializeField] private WeddingCakeEffect weddingCakeEffect;
+
+    private readonly string[] weddingCakeThanks =
+    {
+        "わぁ……！こんなに素敵なウェディングケーキをありがとう！本当に幸せです♡",
+        "こんな豪華なプレゼントをもらえるなんて夢みたい！これからもずっと一緒にいようね♡",
+        "ありがとう！あなたからの特別な贈り物、一生忘れないよ♡",
+        "えっ！？ウェディングケーキ！？嬉しすぎて言葉にできないよ！本当にありがとう♡"
+    };
 
     [Header("Coin Settings")]
     [SerializeField] private TMP_Text coinBalanceText;
@@ -351,6 +363,7 @@ public class LiveCommentController : MonoBehaviour
 
         bool hasMessage = !string.IsNullOrEmpty(message);
         bool hasGift = selectedGift != null;
+        bool isWeddingCake = hasGift && selectedGift.gameObject.name == "Cake";
 
         if (!hasMessage && !hasGift)
             return;
@@ -411,7 +424,20 @@ public class LiveCommentController : MonoBehaviour
             if (hasMessage)
                 giftMessage += $" {message}";
 
-            AddGiftComment(userName, giftMessage);
+            if (isWeddingCake)
+                AddWeddingGiftComment(userName, message, price);
+            else
+                AddGiftComment(userName, giftMessage);
+
+            if (isWeddingCake)
+            {
+                if (weddingCakeEffect != null)
+                    weddingCakeEffect.PlayEffect();
+                else
+                    Debug.LogWarning("【花火】WeddingCakeEffectが未設定です。");
+
+                AddWeddingThanksComment();
+            }
         }
         else
         {
@@ -425,7 +451,13 @@ public class LiveCommentController : MonoBehaviour
         }
 
         // テスト用：コメント／スパチャ送信後にキャラクターが自動返信する
-        if (enableTestAIReply)
+        if (isWeddingCake)
+        {
+            // お礼は送信成功時に表示済み。文章付きなら通常のAI会話も維持。
+            if (hasMessage && !enableTestAIReply)
+                RequestAIReply(message);
+        }
+        else if (enableTestAIReply)
         {
             LoadSelectedCharacterName();
             AddComment(
@@ -520,11 +552,84 @@ public class LiveCommentController : MonoBehaviour
         );
     }
 
-    private void CreateComment(string text)
+    private void AddWeddingGiftComment(string username, string message, int price)
+    {
+        string text =
+            "<color=#FFD36B><b>━━ ✦ LEGENDARY ✦ ━━</b></color>\n" +
+            $"<color=#FFE49A><size=145%><b>{price:N0} COIN</b></size></color>\n" +
+            "<color=#FFD36B><size=115%><b>ウェディングケーキ</b></size></color>\n" +
+            $"<color=#FFD36B>{username}から特別な贈り物が届きました！</color>";
+        if (!string.IsNullOrEmpty(message))
+            text += "\n" + message;
+        text += "\n<color=#FFD36B>━━━━━━━━━━━━</color>";
+        TMP_Text item = CreateComment(text);
+        if (item != null)
+            StartCoroutine(ShimmerWeddingComment(item));
+    }
+
+    private void AddWeddingThanksComment()
+    {
+        string thanks = weddingCakeThanks[UnityEngine.Random.Range(0, weddingCakeThanks.Length)];
+        string text = $"<color=#F7B3C8>{aiCharacterName}</color>：\n" +
+            "<color=#FFF1CE><size=125%><b>♡ 本当にありがとう！ ♡</b></size></color>\n" +
+            thanks + "\n<color=#FFD36B><b>✧ SPECIAL THANKS ✧</b></color>";
+        TMP_Text item = CreateComment(text);
+        if (item != null)
+            StartCoroutine(RevealWeddingThanks(item));
+    }
+
+    private IEnumerator RevealWeddingThanks(TMP_Text item)
+    {
+        item.ForceMeshUpdate();
+        int total = item.textInfo.characterCount;
+        item.maxVisibleCharacters = 0;
+        float elapsed = 0f;
+        while (item != null && item.maxVisibleCharacters < total)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            item.maxVisibleCharacters = Mathf.Min(total, Mathf.FloorToInt(elapsed * 45f));
+            yield return null;
+        }
+        if (item != null)
+        {
+            item.maxVisibleCharacters = int.MaxValue;
+            yield return ShimmerWeddingComment(item);
+        }
+    }
+
+    // 金色の文字だけを短時間明滅させ、最後に元の色へ戻す。
+    private IEnumerator ShimmerWeddingComment(TMP_Text item)
+    {
+        float elapsed = 0f;
+        const float duration = 2.5f;
+        while (item != null && elapsed < duration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            item.ForceMeshUpdate();
+            float strength = (0.5f + 0.5f * Mathf.Sin(elapsed * 6f)) * 0.65f;
+            TMP_TextInfo info = item.textInfo;
+            for (int i = 0; i < info.characterCount; i++)
+            {
+                TMP_CharacterInfo ch = info.characterInfo[i];
+                if (!ch.isVisible) continue;
+                Color32[] colors = info.meshInfo[ch.materialReferenceIndex].colors32;
+                int v = ch.vertexIndex;
+                Color32 original = colors[v];
+                if (original.r < 230 || original.g < 180 || original.b > 170) continue;
+                for (int j = 0; j < 4; j++)
+                    colors[v + j] = Color32.Lerp(colors[v + j], new Color32(255, 250, 220, colors[v + j].a), strength);
+            }
+            item.UpdateVertexData(TMP_VertexDataUpdateFlags.Colors32);
+            yield return null;
+        }
+        if (item != null) item.ForceMeshUpdate();
+    }
+
+    private TMP_Text CreateComment(string text)
     {
         if (commentPrefab == null ||
             commentContent == null)
-            return;
+            return null;
 
         TMP_Text item =
             Instantiate(commentPrefab, commentContent);
@@ -541,6 +646,7 @@ public class LiveCommentController : MonoBehaviour
         }
 
         Canvas.ForceUpdateCanvases();
+        return item;
     }
 
     private void OnDestroy()
