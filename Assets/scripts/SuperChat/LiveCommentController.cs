@@ -44,6 +44,24 @@ public class LiveCommentController : MonoBehaviour
 
     [Header("SuperChat Effects")]
     [SerializeField] private WeddingCakeEffect weddingCakeEffect;
+    [SerializeField] private DiamondRingEffect diamondRingEffect;
+    [SerializeField] private HeroSwordEffect heroSwordEffect;
+
+    private readonly string[] heroSwordThanks =
+    {
+        "わぁ、勇者の剣！これがあればどんな冒険も乗り越えられそう！ありがとう♡",
+        "頼もしい贈り物をありがとう！一緒に新しい冒険に出かけようね！",
+        "伝説の剣みたいで素敵！あなたの応援が私の力になるよ♡",
+        "こんなにかっこいい剣をありがとう！大切にするね！"
+    };
+
+    private readonly string[] diamondRingThanks =
+    {
+        "こんなに綺麗な指輪をもらえるなんて……！ずっと大切にするね♡",
+        "キラキラしていて素敵！あなたからの贈り物、本当に嬉しいよ♡",
+        "わぁ、ダイヤの指輪！こんな特別なプレゼントをありがとう♡",
+        "素敵な指輪にびっくりしちゃった！大切な思い出にするね♡"
+    };
 
     private readonly string[] weddingCakeThanks =
     {
@@ -364,6 +382,8 @@ public class LiveCommentController : MonoBehaviour
         bool hasMessage = !string.IsNullOrEmpty(message);
         bool hasGift = selectedGift != null;
         bool isWeddingCake = hasGift && selectedGift.gameObject.name == "Cake";
+        bool isDiamondRing = hasGift && selectedGift.gameObject.name == "Fingerring";
+        bool isHeroSword = hasGift && selectedGift.gameObject.name == "Soud";
 
         if (!hasMessage && !hasGift)
             return;
@@ -426,6 +446,10 @@ public class LiveCommentController : MonoBehaviour
 
             if (isWeddingCake)
                 AddWeddingGiftComment(userName, message, price);
+            else if (isDiamondRing)
+                AddDiamondGiftComment(userName, message, price);
+            else if (isHeroSword)
+                AddHeroSwordGiftComment(userName, message, price);
             else
                 AddGiftComment(userName, giftMessage);
 
@@ -437,6 +461,22 @@ public class LiveCommentController : MonoBehaviour
                     Debug.LogWarning("【花火】WeddingCakeEffectが未設定です。");
 
                 AddWeddingThanksComment();
+            }
+            else if (isDiamondRing)
+            {
+                if (diamondRingEffect != null)
+                    diamondRingEffect.PlayEffect();
+                else
+                    Debug.LogWarning("【花火】DiamondRingEffectが未設定です。");
+                AddDiamondThanksComment();
+            }
+            else if (isHeroSword)
+            {
+                if (heroSwordEffect != null)
+                    heroSwordEffect.PlayEffect();
+                else
+                    Debug.LogWarning("【滝】HeroSwordEffectが未設定です。");
+                AddHeroSwordThanksComment();
             }
         }
         else
@@ -451,7 +491,7 @@ public class LiveCommentController : MonoBehaviour
         }
 
         // テスト用：コメント／スパチャ送信後にキャラクターが自動返信する
-        if (isWeddingCake)
+        if (isWeddingCake || isDiamondRing || isHeroSword)
         {
             // お礼は送信成功時に表示済み。文章付きなら通常のAI会話も維持。
             if (hasMessage && !enableTestAIReply)
@@ -623,6 +663,110 @@ public class LiveCommentController : MonoBehaviour
             yield return null;
         }
         if (item != null) item.ForceMeshUpdate();
+    }
+
+    private void AddDiamondGiftComment(string username, string message, int price)
+    {
+        string text =
+            "<color=#A9DFFF><b>━━ ◇ DIAMOND ◇ ━━</b></color>\n" +
+            $"<color=#D4F2FF><size=130%><b>{price:N0} COIN</b></size></color>\n" +
+            "<color=#BCE6FF><size=110%><b>ダイヤの指輪</b></size></color>\n" +
+            $"<color=#BCE6FF>{username}から特別な贈り物が届きました！</color>";
+        if (!string.IsNullOrEmpty(message)) text += "\n" + message;
+        text += "\n<color=#A9DFFF>━━━━━━━━━━━━</color>";
+        TMP_Text item = CreateComment(text);
+        if (item != null) StartCoroutine(ShimmerDiamondComment(item));
+    }
+
+    private void AddDiamondThanksComment()
+    {
+        string thanks = diamondRingThanks[UnityEngine.Random.Range(0, diamondRingThanks.Length)];
+        string text = $"<color=#F7B3C8>{aiCharacterName}</color>：\n" +
+            "<color=#E1F4FF><size=115%><b>♡ 素敵な指輪をありがとう！ ♡</b></size></color>\n" +
+            thanks + "\n<color=#BCE6FF><b>◇ DIAMOND THANKS ◇</b></color>";
+        TMP_Text item = CreateComment(text);
+        if (item != null) StartCoroutine(RevealDiamondThanks(item));
+    }
+
+    private IEnumerator RevealDiamondThanks(TMP_Text item)
+    {
+        item.ForceMeshUpdate();
+        int total = item.textInfo.characterCount;
+        item.maxVisibleCharacters = 0;
+        float elapsed = 0f;
+        while (item != null && item.maxVisibleCharacters < total)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            item.maxVisibleCharacters = Mathf.Min(total, Mathf.FloorToInt(elapsed * 50f));
+            yield return null;
+        }
+        if (item != null)
+        {
+            item.maxVisibleCharacters = int.MaxValue;
+            yield return ShimmerDiamondComment(item);
+        }
+    }
+
+    private IEnumerator ShimmerDiamondComment(TMP_Text item)
+    {
+        float elapsed = 0f;
+        while (item != null && elapsed < 1.8f)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            item.ForceMeshUpdate();
+            float strength = (0.5f + 0.5f * Mathf.Sin(elapsed * 6f)) * 0.45f;
+            TMP_TextInfo info = item.textInfo;
+            for (int i = 0; i < info.characterCount; i++)
+            {
+                TMP_CharacterInfo ch = info.characterInfo[i];
+                if (!ch.isVisible) continue;
+                Color32[] colors = info.meshInfo[ch.materialReferenceIndex].colors32;
+                int v = ch.vertexIndex;
+                Color32 original = colors[v];
+                if (original.b < 235 || original.g < 200 || original.b - original.r < 20) continue;
+                for (int j = 0; j < 4; j++)
+                    colors[v + j] = Color32.Lerp(colors[v + j], new Color32(245, 250, 255, colors[v + j].a), strength);
+            }
+            item.UpdateVertexData(TMP_VertexDataUpdateFlags.Colors32);
+            yield return null;
+        }
+        if (item != null) item.ForceMeshUpdate();
+    }
+
+    private void AddHeroSwordGiftComment(string username, string message, int price)
+    {
+        string text = "<color=#8CE8C0><b>━━ HERO SWORD ━━</b></color>\n" +
+            $"<color=#FFE49A><size=120%><b>{price:N0} COIN</b></size></color>\n" +
+            "<color=#8CE8C0><size=108%><b>勇者の剣</b></size></color>\n" +
+            $"<color=#8CE8C0>{username}から勇者の剣が届きました！</color>";
+        if (!string.IsNullOrEmpty(message)) text += "\n" + message;
+        text += "\n<color=#8CE8C0>━━━━━━━━━━━━</color>";
+        CreateComment(text);
+    }
+
+    private void AddHeroSwordThanksComment()
+    {
+        string thanks = heroSwordThanks[UnityEngine.Random.Range(0, heroSwordThanks.Length)];
+        string text = $"<color=#F7B3C8>{aiCharacterName}</color>：\n" +
+            "<color=#B9F5D8><size=110%><b>勇者の剣をありがとう！</b></size></color>\n" +
+            thanks + "\n<color=#8CE8C0><b>HERO THANKS</b></color>";
+        TMP_Text item = CreateComment(text);
+        if (item != null) StartCoroutine(RevealHeroSwordThanks(item));
+    }
+
+    private IEnumerator RevealHeroSwordThanks(TMP_Text item)
+    {
+        item.ForceMeshUpdate();
+        int total = item.textInfo.characterCount;
+        item.maxVisibleCharacters = 0;
+        float elapsed = 0f;
+        while (item != null && item.maxVisibleCharacters < total)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            item.maxVisibleCharacters = Mathf.Min(total, Mathf.FloorToInt(elapsed * 55f));
+            yield return null;
+        }
+        if (item != null) item.maxVisibleCharacters = int.MaxValue;
     }
 
     private TMP_Text CreateComment(string text)
