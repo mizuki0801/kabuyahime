@@ -49,6 +49,33 @@ public class LiveCommentController : MonoBehaviour
     [SerializeField] private InvestmentCrownEffect investmentCrownEffect;
     [SerializeField] private InvestmentPCEffect investmentPCEffect;
     [SerializeField] private FlowerBouquetEffect flowerBouquetEffect;
+    [SerializeField] private HeartMouseEffect heartMouseEffect;
+    [SerializeField] private MoneyRainEffect moneyRainEffect;
+    [SerializeField] private StockIconEffect stockIconEffect;
+
+    private readonly string[] stockIconThanks =
+    {
+        "株価アイコンありがとう！一緒に投資の勉強を頑張ろうね♡",
+        "素敵なアイコンをありがとう！今日も一緒に学ぼうね！",
+        "応援ありがとう！もっと投資に詳しくなろうね♡",
+        "わぁ、株価アイコンだ！プレゼントありがとう！"
+    };
+
+    private readonly string[] moneyRainThanks =
+    {
+        "わぁ、お札がいっぱい！素敵なプレゼントをありがとう♡",
+        "お札の雨だ！応援してくれてありがとう！",
+        "たくさんの贈り物、嬉しいよ！一緒に勉強を頑張ろうね！",
+        "素敵なお札の束をありがとう！元気をもらったよ♡"
+    };
+
+    private readonly string[] heartMouseThanks =
+    {
+        "可愛いハートをありがとう！とっても嬉しいよ♡",
+        "たくさんのハート、しっかり受け取ったよ！",
+        "わぁ、可愛いプレゼント！応援ありがとう♡",
+        "ハートのおかげで元気が出たよ！一緒に頑張ろうね！"
+    };
 
     private readonly string[] flowerBouquetThanks =
     {
@@ -414,6 +441,9 @@ public class LiveCommentController : MonoBehaviour
         bool isInvestmentCrown = hasGift && selectedGift.gameObject.name == "King";
         bool isInvestmentPC = hasGift && selectedGift.gameObject.name == "PC";
         bool isFlowerBouquet = hasGift && selectedGift.gameObject.name == "Flower";
+        bool isHeartMouse = hasGift && selectedGift.gameObject.name == "Maus";
+        bool isMoneyRain = hasGift && selectedGift.gameObject.name == "Many";
+        bool isStockIcon = hasGift && selectedGift.gameObject.name == "Icon";
 
         if (!hasMessage && !hasGift)
             return;
@@ -486,6 +516,12 @@ public class LiveCommentController : MonoBehaviour
                 AddInvestmentPCGiftComment(userName, message, price);
             else if (isFlowerBouquet)
                 AddFlowerBouquetGiftComment(userName, message, price);
+            else if (isHeartMouse)
+                AddHeartMouseGiftComment(userName, message, price);
+            else if (isMoneyRain)
+                AddMoneyRainGiftComment(userName, message, price);
+            else if (isStockIcon)
+                AddStockIconGiftComment(userName, message, price);
             else
                 AddGiftComment(userName, giftMessage);
 
@@ -538,6 +574,30 @@ public class LiveCommentController : MonoBehaviour
                     Debug.LogWarning("【花束】FlowerBouquetEffectが未設定です。");
                 AddFlowerBouquetThanksComment();
             }
+            else if (isHeartMouse)
+            {
+                if (heartMouseEffect != null)
+                    heartMouseEffect.PlayEffect();
+                else
+                    Debug.LogWarning("【ハート】HeartMouseEffectが未設定です。");
+                AddHeartMouseThanksComment();
+            }
+            else if (isMoneyRain)
+            {
+                if (moneyRainEffect != null)
+                    moneyRainEffect.PlayEffect();
+                else
+                    Debug.LogWarning("【お札の雨】MoneyRainEffectが未設定です。");
+                AddMoneyRainThanksComment();
+            }
+            else if (isStockIcon)
+            {
+                if (stockIconEffect != null)
+                    stockIconEffect.PlayEffect();
+                else
+                    Debug.LogWarning("【株価アイコン】StockIconEffectが未設定です。");
+                AddStockIconThanksComment();
+            }
         }
         else
         {
@@ -551,7 +611,7 @@ public class LiveCommentController : MonoBehaviour
         }
 
         // テスト用：コメント／スパチャ送信後にキャラクターが自動返信する
-        if (isWeddingCake || isDiamondRing || isHeroSword || isInvestmentCrown || isInvestmentPC || isFlowerBouquet)
+        if (isWeddingCake || isDiamondRing || isHeroSword || isInvestmentCrown || isInvestmentPC || isFlowerBouquet || isHeartMouse || isMoneyRain || isStockIcon)
         {
             // お礼は送信成功時に表示済み。文章付きなら通常のAI会話も維持。
             if (hasMessage && !enableTestAIReply)
@@ -886,6 +946,57 @@ public class LiveCommentController : MonoBehaviour
         string text = $"<color=#F7B3C8>{aiCharacterName}</color>：\n" +
             "<color=#FFD6E8><b>素敵な花束をありがとう！</b></color>\n" + thanks;
         TMP_Text item = CreateComment(text);
+        if (item != null) StartCoroutine(RevealHeroSwordThanks(item));
+    }
+
+    private void AddHeartMouseGiftComment(string username, string message, int price)
+    {
+        string text = "<color=#FF85B5><b>♡ HEART MOUSE ♡</b></color>\n" +
+            $"<color=#FFE49A><size=110%><b>{price:N0} COIN</b></size></color>\n" +
+            $"<color=#FFB7D5>{username}からハートマウスが届きました！</color>";
+        if (!string.IsNullOrEmpty(message)) text += "\n" + message;
+        text += "\n<color=#FF85B5>━━━━━━━━</color>";
+        CreateComment(text);
+    }
+
+    private void AddHeartMouseThanksComment()
+    {
+        string thanks = heartMouseThanks[UnityEngine.Random.Range(0, heartMouseThanks.Length)];
+        TMP_Text item = CreateComment($"<color=#F7B3C8>{aiCharacterName}</color>：\n" + thanks);
+        if (item != null) StartCoroutine(RevealHeroSwordThanks(item));
+    }
+
+    private void AddMoneyRainGiftComment(string username, string message, int price)
+    {
+        string text = "<color=#FFD36B><b>¥ MONEY RAIN ¥</b></color>\n" +
+            $"<color=#FFE49A><size=110%><b>{price:N0} COIN</b></size></color>\n" +
+            $"<color=#FFF0B5>{username}からお札の束が届きました！</color>";
+        if (!string.IsNullOrEmpty(message)) text += "\n" + message;
+        text += "\n<color=#FFD36B>━━━━━━━━</color>";
+        CreateComment(text);
+    }
+
+    private void AddMoneyRainThanksComment()
+    {
+        string thanks = moneyRainThanks[UnityEngine.Random.Range(0, moneyRainThanks.Length)];
+        TMP_Text item = CreateComment($"<color=#F7B3C8>{aiCharacterName}</color>：\n" + thanks);
+        if (item != null) StartCoroutine(RevealHeroSwordThanks(item));
+    }
+
+    private void AddStockIconGiftComment(string username, string message, int price)
+    {
+        string text = "<color=#6BFF9C><b>↗ STOCK ICON ↗</b></color>\n" +
+            $"<color=#FFE49A><size=110%><b>{price:N0} COIN</b></size></color>\n" +
+            $"<color=#A0FFC1>{username}から株価アイコンが届きました！</color>";
+        if (!string.IsNullOrEmpty(message)) text += "\n" + message;
+        text += "\n<color=#6BFF9C>━━━━━━━━</color>";
+        CreateComment(text);
+    }
+
+    private void AddStockIconThanksComment()
+    {
+        string thanks = stockIconThanks[UnityEngine.Random.Range(0, stockIconThanks.Length)];
+        TMP_Text item = CreateComment($"<color=#F7B3C8>{aiCharacterName}</color>：\n" + thanks);
         if (item != null) StartCoroutine(RevealHeroSwordThanks(item));
     }
 
