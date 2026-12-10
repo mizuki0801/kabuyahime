@@ -24,6 +24,7 @@ public class TradeController : MonoBehaviour
 
     [Header("診断設定")]
     [SerializeField] private bool enableDiagnostics = true;
+    
 
     [Serializable]
     private class UserData
@@ -977,13 +978,19 @@ public class TradeHistoryData
         return index >= 0 && index < target.Length ? target[index] : null;
     }
 
-    private void SelectHoldingForSale(string ticker)
+    public void SelectHoldingForSale(string ticker)
     {
+        Debug.Log($"【売却銘柄選択】{ticker}", this);
         BeginQuoteRequest(ticker);
         if (sellQuantityController != null)
         {
             sellQuantityController.selectedTicker = ticker;
             sellQuantityController.RefreshData();
+            Debug.Log($"【売却銘柄反映成功】{sellQuantityController.selectedTicker} / {sellQuantityController.gameObject.name}", sellQuantityController);
+        }
+        else
+        {
+            Debug.LogError("【売却銘柄反映失敗】SellQuantityControllerが未設定", this);
         }
         if (stockApiManager == null)
             stockApiManager = FindFirstObjectByType<StockApiManager>();

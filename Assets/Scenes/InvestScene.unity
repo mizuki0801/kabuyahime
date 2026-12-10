@@ -3879,7 +3879,7 @@ MonoBehaviour:
   stockPriceText: {fileID: 215707862}
   stockChangeText: {fileID: 1286333767}
   stockMarketTimeText: {fileID: 552326819}
-  tradeController: {fileID: 1037237398}
+  tradeController: {fileID: 1316100711}
   stockChartRenderer: {fileID: 437641722}
 --- !u!4 &401391400
 Transform:
@@ -9423,7 +9423,7 @@ MonoBehaviour:
   enableDiagnostics: 1
   holdingsContent: {fileID: 0}
   holdingItemTemplate: {fileID: 0}
-  sellQuantityController: {fileID: 0}
+  sellQuantityController: {fileID: 1363124542}
   templateNameText: {fileID: 0}
   templateQuantityText: {fileID: 0}
   templateProfitText: {fileID: 0}
@@ -12323,7 +12323,7 @@ MonoBehaviour:
   enableDiagnostics: 1
   holdingsContent: {fileID: 365261239}
   holdingItemTemplate: {fileID: 1082327755}
-  sellQuantityController: {fileID: 0}
+  sellQuantityController: {fileID: 1363124542}
   templateNameText: {fileID: 966004758}
   templateQuantityText: {fileID: 275966239}
   templateProfitText: {fileID: 1339250696}
@@ -12753,7 +12753,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1363124539
 RectTransform:
   m_ObjectHideFlags: 0
@@ -12843,7 +12843,10 @@ MonoBehaviour:
   sellAllButton: {fileID: 2139697403}
   estimatedAmountText: {fileID: 259420692}
   profitLossText: {fileID: 161709665}
-  confirmSellButton: {fileID: 0}
+  confirmSellButton: {fileID: 2126001407}
+  stockNameText: {fileID: 1531965631}
+  holdingQuantityText: {fileID: 500018469}
+  currentPriceText: {fileID: 1214973644}
   profitColor: {r: 0.18039216, g: 0.7058824, b: 0.39215687, a: 1}
   lossColor: {r: 0.8627451, g: 0.25490198, b: 0.25490198, a: 1}
   neutralColor: {r: 1, g: 1, b: 1, a: 1}
@@ -12851,7 +12854,7 @@ MonoBehaviour:
   sellQuantity: 10
   currentPrice: 3500
   averagePurchasePrice: 3472
-  tradeController: {fileID: 1037237398}
+  tradeController: {fileID: 1316100711}
   selectedTicker: 7203.T
 --- !u!1 &1373629282
 GameObject:

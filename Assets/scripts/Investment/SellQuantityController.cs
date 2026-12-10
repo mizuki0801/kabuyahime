@@ -12,6 +12,9 @@ public class SellQuantityController : MonoBehaviour
     public TMP_Text estimatedAmountText;
     public TMP_Text profitLossText;
     public Button confirmSellButton;
+    public TMP_Text stockNameText;
+    public TMP_Text holdingQuantityText;
+    public TMP_Text currentPriceText;
 
     [Header("Profit / Loss Colors")]
     public Color profitColor = new Color32(46, 180, 100, 255);
@@ -30,6 +33,7 @@ public class SellQuantityController : MonoBehaviour
 
     private bool hasHolding;
     private bool hasApiPrice;
+    private string displayedStockName = "";
 
     private void Start()
     {
@@ -63,6 +67,7 @@ public class SellQuantityController : MonoBehaviour
     {
         hasHolding = false;
         hasApiPrice = false;
+        displayedStockName = selectedTicker;
         if (tradeController != null)
         {
             string stockName;
@@ -73,6 +78,7 @@ public class SellQuantityController : MonoBehaviour
                 hasHolding = true;
                 holdingQuantity = count;
                 averagePurchasePrice = average;
+                if (!string.IsNullOrEmpty(stockName)) displayedStockName = stockName;
             }
             else
             {
@@ -123,6 +129,19 @@ public class SellQuantityController : MonoBehaviour
 
     private void UpdateDisplay()
     {
+        // 売却対象の企業名・保有株数・現在株価を更新する。
+        if (stockNameText != null)
+            stockNameText.text = System.Text.RegularExpressions.Regex.Replace(
+                displayedStockName ?? "", @"\s*[（(]\s*[0-9]{4}(?:\.T)?\s*[）)]\s*$", "").Trim();
+
+        if (holdingQuantityText != null)
+            holdingQuantityText.text = "保有株数：" + (hasHolding ? holdingQuantity.ToString("N0") : "0");
+
+        if (currentPriceText != null)
+            currentPriceText.text = hasApiPrice
+                ? "現在株価：" + currentPrice.ToString("N0") + "円"
+                : "現在株価：取得待ち";
+
         if (quantityText != null) quantityText.text = sellQuantity.ToString("N0") + "株";
         if (minusButton != null) minusButton.interactable = sellQuantity > 1;
         if (plusButton != null) plusButton.interactable = sellQuantity < holdingQuantity;
