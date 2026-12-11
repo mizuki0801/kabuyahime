@@ -219,6 +219,17 @@
             "price": 15290,
             "averagePurchasePrice": 15290.0,
             "realizedProfit": 0.0
+        },
+        {
+            "id": "376af9d3-59ac-4f15-975c-1bb3f426de76",
+            "ticker": "3561.T",
+            "stockName": "力の源ホールディングス",
+            "type": "buy",
+            "dateTime": "2026-12-11 17:59:25",
+            "quantity": 100,
+            "price": 1462,
+            "averagePurchasePrice": 1462.0,
+            "realizedProfit": 0.0
         }
     ]
 }

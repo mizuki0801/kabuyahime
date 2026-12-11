@@ -29,6 +29,12 @@
             "name": "キーエンス（6861）",
             "quantity": 100,
             "averagePurchasePrice": 15290.0
+        },
+        {
+            "ticker": "3561.T",
+            "name": "力の源ホールディングス",
+            "quantity": 100,
+            "averagePurchasePrice": 1462.0
         }
     ]
 }
