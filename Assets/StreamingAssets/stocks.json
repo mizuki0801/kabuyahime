@@ -104,6 +104,601 @@
       "companyName": "JR東日本",
       "industry": "鉄道",
       "description": "JR東日本は、東日本地域を中心に鉄道事業を展開する企業です。\n\n新幹線や在来線の運行に加え、Suica、駅ビル、不動産など幅広い事業を展開しています。"
+    },
+    {
+      "code": "7267",
+      "ticker": "7267.T",
+      "companyName": "本田技研工業",
+      "industry": "自動車",
+      "description": "自動車や二輪車を開発・販売する企業です。\n\n世界各地で移動手段を提供しています。"
+    },
+    {
+      "code": "7201",
+      "ticker": "7201.T",
+      "companyName": "日産自動車",
+      "industry": "自動車",
+      "description": "乗用車などを開発・販売する企業です。\n\n電気自動車などの技術開発にも取り組んでいます。"
+    },
+    {
+      "code": "7269",
+      "ticker": "7269.T",
+      "companyName": "スズキ",
+      "industry": "自動車",
+      "description": "軽自動車や小型車、二輪車を展開する企業です。\n\n日本やインドなどで事業を展開しています。"
+    },
+    {
+      "code": "7261",
+      "ticker": "7261.T",
+      "companyName": "マツダ",
+      "industry": "自動車",
+      "description": "乗用車の開発・生産・販売を行う企業です。\n\n独自のデザインやエンジン技術を活用しています。"
+    },
+    {
+      "code": "7270",
+      "ticker": "7270.T",
+      "companyName": "SUBARU",
+      "industry": "自動車",
+      "description": "自動車や航空宇宙関連製品を手掛ける企業です。\n\n四輪駆動や安全技術を活用した車を展開しています。"
+    },
+    {
+      "code": "7211",
+      "ticker": "7211.T",
+      "companyName": "三菱自動車工業",
+      "industry": "自動車",
+      "description": "自動車の開発・生産・販売を行う企業です。\n\nSUVや電動車などを展開しています。"
+    },
+    {
+      "code": "7202",
+      "ticker": "7202.T",
+      "companyName": "いすゞ自動車",
+      "industry": "自動車",
+      "description": "トラックやバスなどを製造する企業です。\n\n物流や公共交通を支える車両を提供しています。"
+    },
+    {
+      "code": "6902",
+      "ticker": "6902.T",
+      "companyName": "デンソー",
+      "industry": "自動車部品",
+      "description": "自動車向け部品やシステムを開発する企業です。\n\n電動化や安全運転を支える技術を提供しています。"
+    },
+    {
+      "code": "5108",
+      "ticker": "5108.T",
+      "companyName": "ブリヂストン",
+      "industry": "タイヤ",
+      "description": "タイヤや関連製品を製造・販売する企業です。\n\n乗用車から大型車両まで幅広い用途に対応しています。"
+    },
+    {
+      "code": "9984",
+      "ticker": "9984.T",
+      "companyName": "ソフトバンクグループ",
+      "industry": "IT・投資",
+      "description": "技術企業への投資などを行う企業グループです。\n\nAIや情報技術に関わる事業を展開しています。"
+    },
+    {
+      "code": "9434",
+      "ticker": "9434.T",
+      "companyName": "ソフトバンク",
+      "industry": "通信",
+      "description": "携帯電話やインターネットサービスを提供する企業です。\n\n個人や法人向けのデジタルサービスも展開しています。"
+    },
+    {
+      "code": "4755",
+      "ticker": "4755.T",
+      "companyName": "楽天グループ",
+      "industry": "IT・通信",
+      "description": "電子商取引や金融、通信事業を展開する企業です。\n\n楽天市場などのサービスを提供しています。"
+    },
+    {
+      "code": "4689",
+      "ticker": "4689.T",
+      "companyName": "LINEヤフー",
+      "industry": "IT",
+      "description": "インターネットサービスを展開する企業です。\n\nLINEやYahoo! JAPANなどを通じて情報や通信サービスを提供しています。"
+    },
+    {
+      "code": "4751",
+      "ticker": "4751.T",
+      "companyName": "サイバーエージェント",
+      "industry": "IT・広告",
+      "description": "インターネット広告やメディア、ゲーム事業を展開する企業です。\n\nABEMAなどのサービスを手掛けています。"
+    },
+    {
+      "code": "4385",
+      "ticker": "4385.T",
+      "companyName": "メルカリ",
+      "industry": "IT",
+      "description": "フリーマーケットアプリを運営する企業です。\n\n個人間の商品売買や決済サービスを提供しています。"
+    },
+    {
+      "code": "4307",
+      "ticker": "4307.T",
+      "companyName": "野村総合研究所",
+      "industry": "IT",
+      "description": "コンサルティングや情報システム事業を行う企業です。\n\n企業の業務改善やデジタル化を支援しています。"
+    },
+    {
+      "code": "6702",
+      "ticker": "6702.T",
+      "companyName": "富士通",
+      "industry": "IT",
+      "description": "情報システムやITサービスを提供する企業です。\n\n企業や行政のデジタル化を支援しています。"
+    },
+    {
+      "code": "6701",
+      "ticker": "6701.T",
+      "companyName": "NEC",
+      "industry": "IT",
+      "description": "情報通信システムやITサービスを提供する企業です。\n\nネットワークや生体認証などの技術を展開しています。"
+    },
+    {
+      "code": "3774",
+      "ticker": "3774.T",
+      "companyName": "インターネットイニシアティブ",
+      "industry": "IT・通信",
+      "description": "インターネット接続やクラウドサービスを提供する企業です。\n\n企業のネットワーク運用を支援しています。"
+    },
+    {
+      "code": "3769",
+      "ticker": "3769.T",
+      "companyName": "GMOペイメントゲートウェイ",
+      "industry": "IT・決済",
+      "description": "オンライン決済関連サービスを提供する企業です。\n\n電子商取引などの支払いを支えています。"
+    },
+    {
+      "code": "3659",
+      "ticker": "3659.T",
+      "companyName": "ネクソン",
+      "industry": "ゲーム",
+      "description": "オンラインゲームを開発・運営する企業です。\n\nパソコンやスマートフォン向けのゲームを展開しています。"
+    },
+    {
+      "code": "9684",
+      "ticker": "9684.T",
+      "companyName": "スクウェア・エニックスHD",
+      "industry": "ゲーム",
+      "description": "ゲームや出版事業を展開する企業グループです。\n\nドラゴンクエストやファイナルファンタジーなどを手掛けています。"
+    },
+    {
+      "code": "9766",
+      "ticker": "9766.T",
+      "companyName": "コナミグループ",
+      "industry": "ゲーム",
+      "description": "ゲームやスポーツ関連事業を展開する企業です。\n\n遊戯王やeFootballなどのコンテンツを手掛けています。"
+    },
+    {
+      "code": "6460",
+      "ticker": "6460.T",
+      "companyName": "セガサミーHD",
+      "industry": "エンタメ",
+      "description": "ゲームや遊技機などを手掛ける企業グループです。\n\nソニックなどのゲーム作品を展開しています。"
+    },
+    {
+      "code": "3635",
+      "ticker": "3635.T",
+      "companyName": "コーエーテクモHD",
+      "industry": "ゲーム",
+      "description": "ゲームソフトの開発・販売を行う企業グループです。\n\n歴史シミュレーションやアクションゲームを展開しています。"
+    },
+    {
+      "code": "8136",
+      "ticker": "8136.T",
+      "companyName": "サンリオ",
+      "industry": "エンタメ",
+      "description": "キャラクター商品の企画やライセンス事業を行う企業です。\n\nハローキティなどのキャラクターを展開しています。"
+    },
+    {
+      "code": "4661",
+      "ticker": "4661.T",
+      "companyName": "オリエンタルランド",
+      "industry": "エンタメ",
+      "description": "テーマパークやホテル事業を展開する企業です。\n\n東京ディズニーリゾートを運営しています。"
+    },
+    {
+      "code": "9602",
+      "ticker": "9602.T",
+      "companyName": "東宝",
+      "industry": "エンタメ",
+      "description": "映画の製作・配給や演劇事業を行う企業です。\n\n映画館や映像作品を通じて娯楽を提供しています。"
+    },
+    {
+      "code": "3197",
+      "ticker": "3197.T",
+      "companyName": "すかいらーくHD",
+      "industry": "外食",
+      "description": "ファミリーレストランなどを運営する企業グループです。\n\nガストやバーミヤンなどを展開しています。"
+    },
+    {
+      "code": "7581",
+      "ticker": "7581.T",
+      "companyName": "サイゼリヤ",
+      "industry": "外食",
+      "description": "イタリア料理を中心とした飲食店を運営する企業です。\n\n国内外でレストランを展開しています。"
+    },
+    {
+      "code": "3563",
+      "ticker": "3563.T",
+      "companyName": "FOOD & LIFE COMPANIES",
+      "industry": "外食",
+      "description": "寿司を中心とする飲食事業を展開する企業グループです。\n\nスシローなどのブランドを運営しています。"
+    },
+    {
+      "code": "2695",
+      "ticker": "2695.T",
+      "companyName": "くら寿司",
+      "industry": "外食",
+      "description": "回転寿司店を運営する企業です。\n\n店舗の自動化や衛生管理にも取り組んでいます。"
+    },
+    {
+      "code": "3397",
+      "ticker": "3397.T",
+      "companyName": "トリドールHD",
+      "industry": "外食",
+      "description": "飲食店を国内外で展開する企業グループです。\n\n丸亀製麺などのブランドを手掛けています。"
+    },
+    {
+      "code": "9861",
+      "ticker": "9861.T",
+      "companyName": "吉野家HD",
+      "industry": "外食",
+      "description": "牛丼などの飲食事業を展開する企業グループです。\n\n吉野家などの店舗を運営しています。"
+    },
+    {
+      "code": "9887",
+      "ticker": "9887.T",
+      "companyName": "松屋フーズHD",
+      "industry": "外食",
+      "description": "牛めしや定食などの飲食事業を展開する企業グループです。\n\n松屋や松のやなどを運営しています。"
+    },
+    {
+      "code": "2503",
+      "ticker": "2503.T",
+      "companyName": "キリンHD",
+      "industry": "飲料・食品",
+      "description": "飲料や食品、ヘルスサイエンスなどを手掛ける企業グループです。\n\n清涼飲料などの身近な商品を展開しています。"
+    },
+    {
+      "code": "2587",
+      "ticker": "2587.T",
+      "companyName": "サントリー食品インターナショナル",
+      "industry": "飲料",
+      "description": "清涼飲料の製造・販売を行う企業です。\n\n天然水やBOSSなどのブランドを展開しています。"
+    },
+    {
+      "code": "2802",
+      "ticker": "2802.T",
+      "companyName": "味の素",
+      "industry": "食品",
+      "description": "調味料や加工食品などを製造する企業です。\n\nアミノ酸に関する技術を食品や健康分野に活用しています。"
+    },
+    {
+      "code": "2801",
+      "ticker": "2801.T",
+      "companyName": "キッコーマン",
+      "industry": "食品",
+      "description": "しょうゆや食品などを製造・販売する企業です。\n\n日本の食文化に関わる商品を世界各地で展開しています。"
+    },
+    {
+      "code": "2897",
+      "ticker": "2897.T",
+      "companyName": "日清食品HD",
+      "industry": "食品",
+      "description": "即席麺などの食品事業を展開する企業グループです。\n\nカップヌードルなどの商品を手掛けています。"
+    },
+    {
+      "code": "2269",
+      "ticker": "2269.T",
+      "companyName": "明治HD",
+      "industry": "食品・医薬品",
+      "description": "乳製品や菓子、医薬品などを手掛ける企業グループです。\n\n牛乳やチョコレートなど身近な商品を展開しています。"
+    },
+    {
+      "code": "2229",
+      "ticker": "2229.T",
+      "companyName": "カルビー",
+      "industry": "食品",
+      "description": "スナック菓子やシリアルなどを製造する企業です。\n\nポテトチップスやじゃがりこなどを展開しています。"
+    },
+    {
+      "code": "2206",
+      "ticker": "2206.T",
+      "companyName": "江崎グリコ",
+      "industry": "食品",
+      "description": "菓子や乳製品などを製造・販売する企業です。\n\nポッキーなどのブランドを展開しています。"
+    },
+    {
+      "code": "2212",
+      "ticker": "2212.T",
+      "companyName": "山崎製パン",
+      "industry": "食品",
+      "description": "パンや菓子などを製造・販売する企業です。\n\n日常の食生活を支える商品を提供しています。"
+    },
+    {
+      "code": "8316",
+      "ticker": "8316.T",
+      "companyName": "三井住友FG",
+      "industry": "金融",
+      "description": "銀行を中心に金融事業を展開する企業グループです。\n\n預金や融資、決済などのサービスを提供しています。"
+    },
+    {
+      "code": "8411",
+      "ticker": "8411.T",
+      "companyName": "みずほFG",
+      "industry": "金融",
+      "description": "銀行や信託、証券などを展開する企業グループです。\n\n個人や企業の資金管理を支援しています。"
+    },
+    {
+      "code": "7182",
+      "ticker": "7182.T",
+      "companyName": "ゆうちょ銀行",
+      "industry": "金融",
+      "description": "預金や送金などの銀行サービスを提供する企業です。\n\n郵便局などを通じて金融サービスを展開しています。"
+    },
+    {
+      "code": "8308",
+      "ticker": "8308.T",
+      "companyName": "りそなHD",
+      "industry": "金融",
+      "description": "銀行事業を中心に展開する企業グループです。\n\n個人や企業向けの金融サービスを提供しています。"
+    },
+    {
+      "code": "8604",
+      "ticker": "8604.T",
+      "companyName": "野村HD",
+      "industry": "金融",
+      "description": "証券や資産運用事業を展開する企業グループです。\n\n投資や企業の資金調達に関わるサービスを提供しています。"
+    },
+    {
+      "code": "8601",
+      "ticker": "8601.T",
+      "companyName": "大和証券グループ本社",
+      "industry": "金融",
+      "description": "証券や資産運用などを手掛ける企業グループです。\n\n個人や法人の投資活動を支援しています。"
+    },
+    {
+      "code": "8766",
+      "ticker": "8766.T",
+      "companyName": "東京海上HD",
+      "industry": "保険",
+      "description": "損害保険や生命保険を展開する企業グループです。\n\n事故や災害などのリスクに備える商品を提供しています。"
+    },
+    {
+      "code": "8630",
+      "ticker": "8630.T",
+      "companyName": "SOMPOホールディングス",
+      "industry": "保険",
+      "description": "保険や介護などの事業を展開する企業グループです。\n\n暮らしや企業活動に関わるリスクに対応しています。"
+    },
+    {
+      "code": "8267",
+      "ticker": "8267.T",
+      "companyName": "イオン",
+      "industry": "小売",
+      "description": "総合スーパーなどを展開する企業グループです。\n\n食品や衣料品の販売、商業施設の運営などを行っています。"
+    },
+    {
+      "code": "3382",
+      "ticker": "3382.T",
+      "companyName": "セブン＆アイHD",
+      "industry": "小売",
+      "description": "コンビニエンスストアなどの小売事業を展開する企業グループです。\n\nセブン-イレブンなどの事業を手掛けています。"
+    },
+    {
+      "code": "7453",
+      "ticker": "7453.T",
+      "companyName": "良品計画",
+      "industry": "小売",
+      "description": "生活雑貨や衣料品、食品を企画・販売する企業です。\n\n無印良品のブランドを展開しています。"
+    },
+    {
+      "code": "9843",
+      "ticker": "9843.T",
+      "companyName": "ニトリHD",
+      "industry": "小売",
+      "description": "家具やインテリア用品を販売する企業グループです。\n\n商品の企画から物流、販売までを手掛けています。"
+    },
+    {
+      "code": "7532",
+      "ticker": "7532.T",
+      "companyName": "パン・パシフィック・インターナショナルHD",
+      "industry": "小売",
+      "description": "ディスカウントストアなどを運営する企業グループです。\n\nドン・キホーテなどの店舗を展開しています。"
+    },
+    {
+      "code": "8227",
+      "ticker": "8227.T",
+      "companyName": "しまむら",
+      "industry": "アパレル",
+      "description": "衣料品や生活関連商品を販売する企業です。\n\nファッションセンターしまむらなどを運営しています。"
+    },
+    {
+      "code": "3092",
+      "ticker": "3092.T",
+      "companyName": "ZOZO",
+      "industry": "アパレル・IT",
+      "description": "ファッション関連の電子商取引事業を行う企業です。\n\nZOZOTOWNなどのサービスを展開しています。"
+    },
+    {
+      "code": "3048",
+      "ticker": "3048.T",
+      "companyName": "ビックカメラ",
+      "industry": "小売",
+      "description": "家電製品などを販売する企業です。\n\n店舗やオンライン販売を通じて商品を提供しています。"
+    },
+    {
+      "code": "9831",
+      "ticker": "9831.T",
+      "companyName": "ヤマダHD",
+      "industry": "小売",
+      "description": "家電販売や住宅関連事業を展開する企業グループです。\n\nヤマダデンキなどの店舗を運営しています。"
+    },
+    {
+      "code": "6501",
+      "ticker": "6501.T",
+      "companyName": "日立製作所",
+      "industry": "電気機器",
+      "description": "情報技術や社会インフラ事業を展開する企業です。\n\n鉄道やエネルギー、デジタル分野を支えています。"
+    },
+    {
+      "code": "6752",
+      "ticker": "6752.T",
+      "companyName": "パナソニックHD",
+      "industry": "電気機器",
+      "description": "家電や電池、産業関連製品を手掛ける企業グループです。\n\n暮らしや産業を支える製品を展開しています。"
+    },
+    {
+      "code": "6503",
+      "ticker": "6503.T",
+      "companyName": "三菱電機",
+      "industry": "電気機器",
+      "description": "電機製品や産業機器を開発・販売する企業です。\n\n空調や工場自動化、社会インフラに関わる事業を展開しています。"
+    },
+    {
+      "code": "7751",
+      "ticker": "7751.T",
+      "companyName": "キヤノン",
+      "industry": "電気機器",
+      "description": "カメラやプリンターなどを製造する企業です。\n\n映像技術や医療機器などの分野にも取り組んでいます。"
+    },
+    {
+      "code": "7731",
+      "ticker": "7731.T",
+      "companyName": "ニコン",
+      "industry": "精密機器",
+      "description": "カメラや精密光学機器を製造する企業です。\n\n半導体製造などにも光学技術を活用しています。"
+    },
+    {
+      "code": "8035",
+      "ticker": "8035.T",
+      "companyName": "東京エレクトロン",
+      "industry": "半導体",
+      "description": "半導体製造装置を開発・販売する企業です。\n\n電子機器に使われる半導体の生産を支えています。"
+    },
+    {
+      "code": "6857",
+      "ticker": "6857.T",
+      "companyName": "アドバンテスト",
+      "industry": "半導体",
+      "description": "半導体の試験装置を開発・販売する企業です。\n\n半導体の性能や品質の確認を支えています。"
+    },
+    {
+      "code": "6920",
+      "ticker": "6920.T",
+      "companyName": "レーザーテック",
+      "industry": "半導体",
+      "description": "半導体関連の検査装置を開発する企業です。\n\n光学技術を活用して製造工程の品質管理を支援しています。"
+    },
+    {
+      "code": "6981",
+      "ticker": "6981.T",
+      "companyName": "村田製作所",
+      "industry": "電子部品",
+      "description": "電子部品を開発・製造する企業です。\n\nスマートフォンや自動車などに使われる部品を提供しています。"
+    },
+    {
+      "code": "9021",
+      "ticker": "9021.T",
+      "companyName": "JR西日本",
+      "industry": "鉄道",
+      "description": "西日本地域を中心に鉄道事業を展開する企業です。\n\n新幹線や在来線、駅関連事業を手掛けています。"
+    },
+    {
+      "code": "9022",
+      "ticker": "9022.T",
+      "companyName": "JR東海",
+      "industry": "鉄道",
+      "description": "東海道新幹線や在来線を運営する企業です。\n\n都市間の移動や地域交通を支えています。"
+    },
+    {
+      "code": "9142",
+      "ticker": "9142.T",
+      "companyName": "JR九州",
+      "industry": "鉄道",
+      "description": "九州地域を中心に鉄道事業を展開する企業です。\n\n駅ビルや不動産、ホテルなども手掛けています。"
+    },
+    {
+      "code": "9201",
+      "ticker": "9201.T",
+      "companyName": "日本航空",
+      "industry": "航空",
+      "description": "国内線や国際線の航空輸送を行う企業です。\n\n旅客や貨物の輸送サービスを提供しています。"
+    },
+    {
+      "code": "9202",
+      "ticker": "9202.T",
+      "companyName": "ANAホールディングス",
+      "industry": "航空",
+      "description": "航空輸送を中心に事業を展開する企業グループです。\n\n全日本空輸などを通じて旅客や貨物を輸送しています。"
+    },
+    {
+      "code": "1925",
+      "ticker": "1925.T",
+      "companyName": "大和ハウス工業",
+      "industry": "建設・不動産",
+      "description": "住宅や商業施設などを手掛ける企業です。\n\n建設や不動産開発を通じて暮らしを支えています。"
+    },
+    {
+      "code": "1928",
+      "ticker": "1928.T",
+      "companyName": "積水ハウス",
+      "industry": "建設・不動産",
+      "description": "住宅の設計・施工や不動産事業を行う企業です。\n\n戸建住宅や集合住宅などを展開しています。"
+    },
+    {
+      "code": "8801",
+      "ticker": "8801.T",
+      "companyName": "三井不動産",
+      "industry": "不動産",
+      "description": "オフィスや商業施設などを開発・運営する企業です。\n\nららぽーとなどの施設を手掛けています。"
+    },
+    {
+      "code": "8802",
+      "ticker": "8802.T",
+      "companyName": "三菱地所",
+      "industry": "不動産",
+      "description": "オフィスや商業施設などを開発・運営する企業です。\n\n都市開発や不動産管理を行っています。"
+    },
+    {
+      "code": "1801",
+      "ticker": "1801.T",
+      "companyName": "大成建設",
+      "industry": "建設",
+      "description": "建築や土木工事を手掛ける企業です。\n\n建物や交通インフラなどの整備に取り組んでいます。"
+    },
+    {
+      "code": "4502",
+      "ticker": "4502.T",
+      "companyName": "武田薬品工業",
+      "industry": "医薬品",
+      "description": "医薬品の研究・開発・販売を行う企業です。\n\nさまざまな疾患の治療に関わる医薬品を展開しています。"
+    },
+    {
+      "code": "4503",
+      "ticker": "4503.T",
+      "companyName": "アステラス製薬",
+      "industry": "医薬品",
+      "description": "医薬品の研究・開発・販売を行う企業です。\n\n新しい治療法の開発に取り組んでいます。"
+    },
+    {
+      "code": "4568",
+      "ticker": "4568.T",
+      "companyName": "第一三共",
+      "industry": "医薬品",
+      "description": "医薬品の研究・開発・販売を行う企業です。\n\nがん治療などの分野で医薬品開発に取り組んでいます。"
+    },
+    {
+      "code": "4452",
+      "ticker": "4452.T",
+      "companyName": "花王",
+      "industry": "化学・日用品",
+      "description": "日用品や化粧品、化学製品を製造する企業です。\n\n洗剤や衛生用品など身近な商品を展開しています。"
+    },
+    {
+      "code": "4911",
+      "ticker": "4911.T",
+      "companyName": "資生堂",
+      "industry": "化粧品",
+      "description": "化粧品の研究・開発・販売を行う企業です。\n\nスキンケアやメイクアップ商品を世界各地で展開しています。"
     }
   ]
 }
