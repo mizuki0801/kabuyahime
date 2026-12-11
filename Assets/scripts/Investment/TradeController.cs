@@ -25,6 +25,7 @@ public class TradeController : MonoBehaviour
     [Header("診断設定")]
     [SerializeField] private bool enableDiagnostics = true;
     
+    
 
     [Serializable]
     private class UserData
@@ -79,6 +80,10 @@ public class TradeHistoryData
     private readonly Dictionary<string, int> holdingQuotes = new Dictionary<string, int>();
 
     private float nextHoldingQuoteCheck;
+
+    [Header("V2画面切り替え")]
+    [SerializeField]
+    private TradePanelControllerV2 tradePanelController;
 
     private void Update()
     {
@@ -526,6 +531,23 @@ public class TradeHistoryData
 
         OnOrderChanged();
     }
+    public void Add500()
+{
+    if (quantity <= int.MaxValue - 500)
+    {
+        quantity += 500;
+    }
+    OnOrderChanged();
+}
+
+public void Add1000()
+{
+    if (quantity <= int.MaxValue - 1000)
+    {
+        quantity += 1000;
+    }
+    OnOrderChanged();
+}
 
     public void SetMax()
     {
@@ -830,6 +852,17 @@ public class TradeHistoryData
     // 銘柄選択
     // =====================================
 
+    public void SelectStockFromJson(string ticker, string stockName, string description)
+    {
+        string normalized = NormalizeTicker(ticker);
+        if (string.IsNullOrEmpty(normalized)) return;
+        SetSelectedStock(0, normalized, stockName, description);
+        // GetStockPrice calls BeginQuoteRequest synchronously; restore JSON name afterwards.
+        selectedStockName = string.IsNullOrWhiteSpace(stockName) ? normalized : stockName;
+        if (selectedStockNameText != null) selectedStockNameText.text = DisplayStockName(selectedStockName);
+        if (companyDescriptionText != null) companyDescriptionText.text = description ?? "";
+    }
+
     public void SelectToyota()
     {
         SetSelectedStock(
@@ -995,6 +1028,8 @@ public class TradeHistoryData
         if (stockApiManager == null)
             stockApiManager = FindFirstObjectByType<StockApiManager>();
         if (stockApiManager != null) stockApiManager.GetStockPrice(ticker);
+        if (tradePanelController != null)
+            tradePanelController.ShowSell();
     }
 
     public bool TryGetHolding(

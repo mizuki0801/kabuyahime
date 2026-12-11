@@ -26,6 +26,8 @@ public class StockApiManager : MonoBehaviour
     private string historyBaseUrl =
         "http://localhost:8000/api/v1/history/";
 
+    public bool externalDetailMode = false;
+
     private string currentTicker = "7203";
     private int latestQuoteRequestId;
     private int latestHistoryRequestId;
@@ -103,6 +105,7 @@ public class StockApiManager : MonoBehaviour
 
     void Start()
     {
+        if (externalDetailMode) return;
         GetStockPrice(currentTicker);
 
         ShowOneMonth();
@@ -129,7 +132,7 @@ public class StockApiManager : MonoBehaviour
 
         StartCoroutine(GetStockPriceCoroutine(normalized, requestId));
 
-        RefreshCurrentChart();
+        if (!externalDetailMode) RefreshCurrentChart();
     }
 
 
